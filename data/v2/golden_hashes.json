@@ -1,0 +1,18 @@
+{
+  "seed": 20261203,
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "duckdb": "2.0.0"
+  },
+  "table_hashes": {
+    "vehicles": "f39aa9d6db6ebd386ef86cb6904fd1b038ce4809b4437ec1cb789f16edebbfeb",
+    "auction_lots": "02e583a937303f32213d8f5abf901dfc79e2795a891eb575865801c8d47ef722",
+    "inspections": "a6ba29ee8a7ae181b83e5c9a1e91cd8fc49de8d04ba2fc286118a202ef621394",
+    "deals": "3482634cbb16e8761cdd417d47da9f7fae22cac423471624eff30bd63a3e38b1",
+    "makes": "82a336dbc42773e154a5090885c8fdf14bbc8d111af53b36644983ad5f0c992d",
+    "sellers": "c6f68f0db9baa3fa424c1aa56588ee4ea1e9dae74a627fdaacef24d5a051dc8c",
+    "regions": "d03e579c75c3062c97a33b48d4babc31d1c16ff203ceb7512b70b5e3a56c444b",
+    "body_types": "bb6fa9c7923e5c561be89330a935729454fa6e32d03880d9ef33950d662a3a08"
+  }
+}

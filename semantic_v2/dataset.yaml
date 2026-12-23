@@ -1,0 +1,19 @@
+name: v2
+label: 车辆拍卖领域多表业务库
+db_tables_allowed: [vehicles, inspections, auction_lots, deals, makes, sellers, regions, body_types]
+data_background: >-
+  数据背景为车辆拍卖领域。车辆表每辆车一行，检测表每次报告上传一行，上拍表每次上拍一行，
+  成交表每笔成交一行。上拍包含流拍、撤拍、待定，成交包含后来退车的记录。
+  真实字段来自原始成交记录，流程字段为合成假设；关联路径与时间口径见语义层。
+execute_entry: 按声明的多到一关联路径和规范别名 d/l/v/i/m/se/r/b 查询原始表；不要按 VIN 直接关联检测与上拍。
+time_anchor_text: 数据库最大上拍日期 T
+schema_header: 字段列表（多表，按表列出类型、说明、主键与关联路径）：
+conventions:
+  - 成交量为有效成交笔数，deals.status='completed'，排除退车；同一车辆多笔成交分别计数。
+  - 成交价为落槌价或议定成交价 hammer_price，不含佣金；买方应付为 buyer_total。
+  - 成交类指标默认按 deal_date，上拍类按 auction_date，检测类按 inspected_at；明确指定时间字段时采用指定字段。
+  - 成交率分母为 sold+post_sale+no_sale，不含 withdrawn 和 pending；上拍量排除 withdrawn，包含 pending。
+  - 车况统一为 1–5 分，50pt 报告除以 10；缺失保留，不回填。
+  - 检测次数按 LOWER(vin) 与 inspected_at 去重；检测关联采用 inspection_id，不以 VIN 连接上拍。
+  - meta 为构建元数据，未列入八张业务表或业务查询白名单；时间范围以其中的 T 和字段范围为准。
+gold_time_column: d.deal_date

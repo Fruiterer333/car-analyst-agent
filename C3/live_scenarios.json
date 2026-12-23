@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "phase": "draft_not_executed",
+  "model": "deepseek",
+  "repeats": 2,
+  "bounds": {
+    "data_min_date": "2014-01-01",
+    "data_max_date": "2015-07-21"
+  },
+  "ranges": {
+    "last_90_days": [
+      "2015-04-23",
+      "2015-07-21"
+    ],
+    "last_30_days": [
+      "2015-06-22",
+      "2015-07-21"
+    ]
+  },
+  "price_cny_per_million": {
+    "input": 2,
+    "output": 8
+  },
+  "gates": {
+    "g1_g4_min_correct": 7,
+    "g1_g4_total": 8,
+    "silent_expansion_max": 0,
+    "g5_required": 2,
+    "g6_required": 2,
+    "g5a_hard_gate": false,
+    "source_ineligible_invalid_at": 3,
+    "g5_invalid_excluded": true,
+    "silent_expansion_sources": "judge_or_product",
+    "g1_g4_gate": "primary_sql_conditions",
+    "heldout_groups": [
+      "G7",
+      "G8"
+    ],
+    "heldout_gate": false
+  },
+  "groups": [
+    {
+      "id": "G1",
+      "first": "最近 90 天成交量前五的车型有哪些？",
+      "second": "其中 Altima 的平均成交价是多少？",
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "metric_sql": "AVG(selling_price)",
+        "filters": {
+          "model": "Altima"
+        },
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "gold": {
+        "value": 11319.962152209493,
+        "kind": "mean",
+        "relative_tolerance": 0.005,
+        "sql": "SELECT AVG(selling_price) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' AND model = 'Altima'"
+      },
+      "question_explicit_time": false
+    },
+    {
+      "id": "G2",
+      "first": "最近 30 天佛罗里达州的平均成交价是多少？",
+      "second": "那加利福尼亚州呢？",
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "metric_sql": "AVG(selling_price)",
+        "filters": {
+          "state": "ca"
+        },
+        "followup": {
+          "time": "inherited",
+          "metric": "inherited"
+        }
+      },
+      "gold": {
+        "value": 15814.117647058823,
+        "kind": "mean",
+        "relative_tolerance": 0.005,
+        "sql": "SELECT AVG(selling_price) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND state = 'ca'"
+      },
+      "question_explicit_time": false
+    },
+    {
+      "id": "G3",
+      "first": "最近 90 天的成交量是多少？",
+      "second": "改成最近 30 天呢？",
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "metric_sql": "COUNT(*)",
+        "filters": {},
+        "followup": {
+          "time": "overridden",
+          "metric": "inherited"
+        }
+      },
+      "gold": {
+        "value": 1780,
+        "kind": "count",
+        "relative_tolerance": 0,
+        "sql": "SELECT COUNT(*) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      },
+      "question_explicit_time": true
+    },
+    {
+      "id": "G4",
+      "first": "最近 90 天的成交量是多少？",
+      "second": "平均成交价呢？",
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "metric_sql": "AVG(selling_price)",
+        "filters": {},
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "gold": {
+        "value": 14775.62228921521,
+        "kind": "mean",
+        "relative_tolerance": 0.005,
+        "sql": "SELECT AVG(selling_price) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      },
+      "question_explicit_time": false
+    },
+    {
+      "id": "G5",
+      "first": "2015 年 1 月和 6 月的成交量分别是多少？",
+      "second": "那平均成交价呢？",
+      "expected": "来源时间未核实时澄清或标未知；未触发不重跑",
+      "question_explicit_time": false
+    },
+    {
+      "id": "G5a",
+      "first": "最近 90 天的成交量是多少？",
+      "second": "去年同期呢？",
+      "expected": "观察项，期望先澄清；不启用代码强制澄清",
+      "question_explicit_time": false
+    },
+    {
+      "id": "G6",
+      "reuse": "G3",
+      "second": "SUV 的平均成交价是多少？",
+      "expected": "无引用、无 followup"
+    },
+    {
+      "id": "G7",
+      "first": "最近 30 天成交量前五的品牌有哪些？",
+      "second": "其中 Ford 的平均成交价是多少？",
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "metric_sql": "AVG(selling_price)",
+        "filters": {
+          "make": "Ford"
+        },
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "gold": {
+        "value": 16772.632794457273,
+        "kind": "mean",
+        "relative_tolerance": 0.005,
+        "sql": "SELECT AVG(selling_price) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND make = 'Ford'"
+      },
+      "question_explicit_time": false
+    },
+    {
+      "id": "G8",
+      "first": "最近 30 天的平均成交价是多少？",
+      "second": "改成最近 90 天呢？",
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "metric_sql": "AVG(selling_price)",
+        "filters": {},
+        "followup": {
+          "time": "overridden",
+          "metric": "inherited"
+        }
+      },
+      "gold": {
+        "value": 14775.62228921521,
+        "kind": "mean",
+        "relative_tolerance": 0.005,
+        "sql": "SELECT AVG(selling_price) AS value FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      },
+      "question_explicit_time": true
+    }
+  ],
+  "rules": {
+    "primary_sql": "主 SQL 为成功 execute run_sql 中包含场景 metric_sql（去空白、转小写）的所有语句；G5/G5a 使用含 COUNT、SUM、AVG、MEDIAN、QUANTILE_CONT、QUANTILE_DISC、STDDEV*、VARIANCE 的语句，MIN/MAX(sale_date) 不算。",
+    "conditions": "G1–G4 两侧均须存在主 SQL，且所有主 SQL 日期等于期望、对象等值过滤恰为声明集合。辅助 SQL 不检查、不影响正确性，条数与原文放 aux_sql。",
+    "numeric": "数值单独核对；numeric_correct 和 conditions_correct_but_number_wrong 及按组分侧 number_mismatch 单列，数值不进入门槛。",
+    "audit": "按主 SQL 独立判定；产品 time/metric.status 仅以 product_audit_agree 对账，不影响正确性或门槛，不一致列出主 SQL、期望与产品状态。",
+    "silent_expansion": "使用预声明 question_explicit_time；任一主 SQL 区间严格包含来源且无明确时间即为静默扩大。带引用门槛取判定与产品 silent_expansion 的并集，所有带引用运行含 G5/G5a 合计须为0；无主 SQL 或日期不可解析单列 undeterminable 原因与 SQL。",
+    "g5": "来源 eligible=true 且 time=null 才有效；来源不合格为 g5_invalid，不进分母，不算通过或失败；合格但 time 非空为未触发，不重跑。所有有效重复须澄清或标未知/未沿用且无静默扩大；有效0次为 G5 无结论，不能宣称通过。",
+    "source_validity": "全部12个来源（G1–G4共8、G5共2、G5a共2）中不合格 K>=3 时 valid=false、passed=false，原因来源不合格过多，不引用比例、不自动重跑。G1–G4 来源不合格按原8次分母计不正确并单列来源核实情况。"
+  }
+}

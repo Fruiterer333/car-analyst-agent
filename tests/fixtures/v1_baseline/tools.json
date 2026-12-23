@@ -1,0 +1,1571 @@
+{
+  "normalization": {
+    "paths": "将本次临时目录的绝对路径替换为 <temporary>，仓库根目录替换为 <repository>。",
+    "mcp_result_refs": "子进程生成的 r_ 加八位十六进制引用按首次出现顺序映射为 r_ 加顺序编号；在整个输出中一致替换。",
+    "mcp_elapsed": "仅将子进程返回中的 elapsed_s 数值替换为 0.0；主进程计时由 monkeypatch 固定。",
+    "sqlite_timestamps": "仅将 created_at、finished_at 的非空时间替换为 <sqlite-time>；原生数据库时间无法用 Python monkeypatch 固定。"
+  },
+  "output": {
+    "calls": [
+      {
+        "tool": "describe_schema",
+        "args": {},
+        "result": {
+          "ok": true,
+          "error": null,
+          "view": "sales_enriched",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "INTEGER",
+              "description": "成交记录编号，按清洗后的原文件顺序从 1 开始，每行唯一",
+              "values": null
+            },
+            {
+              "name": "vin",
+              "type": "VARCHAR",
+              "description": "车辆识别码（小写）；同一辆车可能多次成交，不去重",
+              "values": null
+            },
+            {
+              "name": "year",
+              "type": "INTEGER",
+              "description": "年款（1982–2015）",
+              "values": null
+            },
+            {
+              "name": "car_age",
+              "type": "INTEGER",
+              "description": "车龄（年）= max(0, 成交年份 − 年款)，取值 0–33",
+              "values": null
+            },
+            {
+              "name": "make",
+              "type": "VARCHAR",
+              "description": "品牌规范名（英文，如 Toyota、Ford），已合并大小写和别名；约 1.0 万行为空；中文名见 make_cn",
+              "values": null
+            },
+            {
+              "name": "model",
+              "type": "VARCHAR",
+              "description": "车型规范写法（英文，如 Camry、Altima），大小写不同的写法已统一；没有中文名",
+              "values": null
+            },
+            {
+              "name": "trim",
+              "type": "VARCHAR",
+              "description": "配置版本（如 LX、SE），规范写法规则同车型",
+              "values": null
+            },
+            {
+              "name": "body_type",
+              "type": "VARCHAR",
+              "description": "车身大类；约 1.3 万行为空（原值缺失或无法归类）；中文名见 body_type_cn",
+              "values": {
+                "Sedan": "轿车",
+                "SUV": "SUV",
+                "Pickup": "皮卡",
+                "Minivan": "MPV",
+                "Van": "厢式车",
+                "Coupe": "轿跑",
+                "Convertible": "敞篷车",
+                "Hatchback": "两厢车",
+                "Wagon": "旅行车"
+              }
+            },
+            {
+              "name": "transmission",
+              "type": "VARCHAR",
+              "description": "变速箱；约 6.5 万行为空",
+              "values": {
+                "automatic": "自动挡",
+                "manual": "手动挡"
+              }
+            },
+            {
+              "name": "state",
+              "type": "VARCHAR",
+              "description": "州/省代码（小写两字母，如 fl 佛罗里达、ca 加利福尼亚），含美国各州、波多黎各和加拿大省份；中文名见 state_cn",
+              "values": null
+            },
+            {
+              "name": "condition",
+              "type": "DOUBLE",
+              "description": "车况评分，已统一为 10–50 分，越高越好；约 1.2 万行为空",
+              "values": null
+            },
+            {
+              "name": "odometer",
+              "type": "DOUBLE",
+              "description": "里程（英里）；原始的 999999 和 ≤0 已记为空",
+              "values": null
+            },
+            {
+              "name": "color",
+              "type": "VARCHAR",
+              "description": "车身颜色（小写英文，如 black、white）；原始的「—」已记为空",
+              "values": null
+            },
+            {
+              "name": "interior",
+              "type": "VARCHAR",
+              "description": "内饰颜色（小写英文，如 black、gray）；原始的「—」已记为空",
+              "values": null
+            },
+            {
+              "name": "mmr",
+              "type": "DOUBLE",
+              "description": "市场估值（MMR，美元），是行情估值，不是成交价",
+              "values": null
+            },
+            {
+              "name": "selling_price",
+              "type": "DOUBLE",
+              "description": "成交价（美元）；极低价格（最低 1 美元）保留未剔除",
+              "values": null
+            },
+            {
+              "name": "sale_date",
+              "type": "DATE",
+              "description": "成交日期，2014-01-01 至 2015-07-21；成交主要集中在 2014-12 至 2015-07，稀疏时段见 metrics_lookup 返回的 sparse_periods",
+              "values": null
+            },
+            {
+              "name": "make_cn",
+              "type": "VARCHAR",
+              "description": "品牌中文名（如 丰田、福特）",
+              "values": null
+            },
+            {
+              "name": "make_tier",
+              "type": "VARCHAR",
+              "description": "品牌档次",
+              "values": {
+                "luxury": "豪华",
+                "mainstream": "主流",
+                "other": "非乘用车品牌"
+              }
+            },
+            {
+              "name": "origin",
+              "type": "VARCHAR",
+              "description": "品牌所属国家（产地系别）",
+              "values": {
+                "us": "美国",
+                "japan": "日本",
+                "germany": "德国",
+                "korea": "韩国",
+                "uk": "英国",
+                "sweden": "瑞典",
+                "italy": "意大利",
+                "other": "其他"
+              }
+            },
+            {
+              "name": "seller_name",
+              "type": "VARCHAR",
+              "description": "卖方名称；同一卖方的不同写法已归并，取出现次数最多的写法",
+              "values": null
+            },
+            {
+              "name": "seller_type",
+              "type": "VARCHAR",
+              "description": "卖方类型",
+              "values": {
+                "finance": "金融机构",
+                "manufacturer": "厂商及其再营销部门",
+                "rental": "租车公司",
+                "fleet": "车队",
+                "dealer": "车商",
+                "other": "其他"
+              }
+            },
+            {
+              "name": "state_cn",
+              "type": "VARCHAR",
+              "description": "州/省中文名（如 佛罗里达、安大略）",
+              "values": null
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR",
+              "description": "大区（美国按人口普查局四大区划分）",
+              "values": {
+                "northeast": "美国东北部",
+                "midwest": "美国中西部",
+                "south": "美国南部",
+                "west": "美国西部",
+                "territory": "美国属地",
+                "canada": "加拿大"
+              }
+            },
+            {
+              "name": "region_cn",
+              "type": "VARCHAR",
+              "description": "大区中文名，与 region 一一对应",
+              "values": {
+                "东北部": "东北部（region=northeast）",
+                "中西部": "中西部（region=midwest）",
+                "南部": "南部（region=south）",
+                "西部": "西部（region=west）",
+                "美国属地": "美国属地（region=territory）",
+                "加拿大": "加拿大（region=canada）"
+              }
+            },
+            {
+              "name": "country",
+              "type": "VARCHAR",
+              "description": "国家",
+              "values": {
+                "US": "美国",
+                "CA": "加拿大"
+              }
+            },
+            {
+              "name": "body_type_cn",
+              "type": "VARCHAR",
+              "description": "车身大类中文名，与 body_type 一一对应",
+              "values": {
+                "轿车": "轿车（body_type=Sedan）",
+                "SUV": "SUV（body_type=SUV）",
+                "皮卡": "皮卡（body_type=Pickup）",
+                "MPV": "MPV（body_type=Minivan）",
+                "厢式车": "厢式车（body_type=Van）",
+                "轿跑": "轿跑（body_type=Coupe）",
+                "敞篷车": "敞篷车（body_type=Convertible）",
+                "两厢车": "两厢车（body_type=Hatchback）",
+                "旅行车": "旅行车（body_type=Wagon）"
+              }
+            },
+            {
+              "name": "sale_month",
+              "type": "DATE",
+              "description": "成交月份（DATE，取当月 1 日，如 2015-02-01）",
+              "values": null
+            },
+            {
+              "name": "sale_quarter",
+              "type": "VARCHAR",
+              "description": "成交季度（字符串，如 2015Q1）",
+              "values": {
+                "2014Q1": "2014 年第一季度",
+                "2014Q4": "2014 年第四季度",
+                "2015Q1": "2015 年第一季度",
+                "2015Q2": "2015 年第二季度",
+                "2015Q3": "2015 年第三季度"
+              }
+            },
+            {
+              "name": "car_age_bucket",
+              "type": "VARCHAR",
+              "description": "车龄段，边界包含在前一段",
+              "values": {
+                "0-3": "0–3 年",
+                "4-6": "4–6 年",
+                "7-10": "7–10 年",
+                "11+": "11 年及以上"
+              }
+            },
+            {
+              "name": "premium_ratio",
+              "type": "DOUBLE",
+              "description": "成交价 ÷ 市场估值（mmr > 0 时计算）；1 表示按估值成交，大于 1 为溢价，小于 1 为折价",
+              "values": null
+            }
+          ]
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "*"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [
+            {
+              "kind": "time_range",
+              "name": "all",
+              "label": "全部数据",
+              "score": 1.0,
+              "definition": {
+                "name": "all",
+                "label": "全部数据",
+                "definition": "全部"
+              },
+              "start": "2015-01-01",
+              "end": "2015-07-21"
+            },
+            {
+              "kind": "metric",
+              "name": "avg_deal_price",
+              "label": "平均成交价",
+              "score": 1.0,
+              "definition": {
+                "name": "avg_deal_price",
+                "label": "平均成交价",
+                "synonyms": [
+                  "均价"
+                ],
+                "notes": "测试指标",
+                "sql": "AVG(selling_price)",
+                "unit": "USD",
+                "default_time_range": "all",
+                "requires_group_by": false
+              }
+            },
+            {
+              "kind": "dimension",
+              "name": "car_age",
+              "label": "车龄",
+              "score": 1.0,
+              "definition": {
+                "name": "car_age",
+                "label": "车龄",
+                "synonyms": [],
+                "notes": "测试维度",
+                "column": "car_age"
+              }
+            },
+            {
+              "kind": "time_range",
+              "name": "last_quarter",
+              "label": "上个季度",
+              "score": 1.0,
+              "definition": {
+                "name": "last_quarter",
+                "label": "上个季度",
+                "definition": "最近完整季度"
+              },
+              "start": "2015-04-01",
+              "end": "2015-06-30"
+            }
+          ],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "avg_deal_price"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [
+            {
+              "kind": "metric",
+              "name": "avg_deal_price",
+              "label": "平均成交价",
+              "score": 1.0,
+              "definition": {
+                "name": "avg_deal_price",
+                "label": "平均成交价",
+                "synonyms": [
+                  "均价"
+                ],
+                "notes": "测试指标",
+                "sql": "AVG(selling_price)",
+                "unit": "USD",
+                "default_time_range": "all",
+                "requires_group_by": false
+              }
+            }
+          ],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "均价"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [
+            {
+              "kind": "metric",
+              "name": "avg_deal_price",
+              "label": "平均成交价",
+              "score": 1.0,
+              "definition": {
+                "name": "avg_deal_price",
+                "label": "平均成交价",
+                "synonyms": [
+                  "均价"
+                ],
+                "notes": "测试指标",
+                "sql": "AVG(selling_price)",
+                "unit": "USD",
+                "default_time_range": "all",
+                "requires_group_by": false
+              }
+            }
+          ],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "zzzz"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "*",
+          "top_k": 1
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [
+            {
+              "kind": "time_range",
+              "name": "all",
+              "label": "全部数据",
+              "score": 1.0,
+              "definition": {
+                "name": "all",
+                "label": "全部数据",
+                "definition": "全部"
+              },
+              "start": "2015-01-01",
+              "end": "2015-07-21"
+            },
+            {
+              "kind": "metric",
+              "name": "avg_deal_price",
+              "label": "平均成交价",
+              "score": 1.0,
+              "definition": {
+                "name": "avg_deal_price",
+                "label": "平均成交价",
+                "synonyms": [
+                  "均价"
+                ],
+                "notes": "测试指标",
+                "sql": "AVG(selling_price)",
+                "unit": "USD",
+                "default_time_range": "all",
+                "requires_group_by": false
+              }
+            },
+            {
+              "kind": "dimension",
+              "name": "car_age",
+              "label": "车龄",
+              "score": 1.0,
+              "definition": {
+                "name": "car_age",
+                "label": "车龄",
+                "synonyms": [],
+                "notes": "测试维度",
+                "column": "car_age"
+              }
+            },
+            {
+              "kind": "time_range",
+              "name": "last_quarter",
+              "label": "上个季度",
+              "score": 1.0,
+              "definition": {
+                "name": "last_quarter",
+                "label": "上个季度",
+                "definition": "最近完整季度"
+              },
+              "start": "2015-04-01",
+              "end": "2015-06-30"
+            }
+          ],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT AVG(selling_price) AS mean FROM sales_enriched"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "result_ref": "r_00000001",
+          "columns": [
+            "mean"
+          ],
+          "row_count": 1,
+          "preview": [
+            {
+              "mean": 1450.0
+            }
+          ],
+          "truncated": false,
+          "storage_capped": false,
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT * FROM sales_enriched",
+          "max_rows": 2
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "result_ref": "r_00000002",
+          "columns": [
+            "sale_id",
+            "vin",
+            "year",
+            "car_age",
+            "make",
+            "model",
+            "trim",
+            "body_raw",
+            "body_type",
+            "transmission",
+            "state",
+            "condition",
+            "condition_raw",
+            "odometer",
+            "color",
+            "interior",
+            "seller_id",
+            "mmr",
+            "selling_price",
+            "sale_date",
+            "make_cn",
+            "make_tier",
+            "origin",
+            "seller_name",
+            "seller_type",
+            "state_cn",
+            "region",
+            "region_cn",
+            "country",
+            "body_type_cn",
+            "sale_month",
+            "sale_quarter",
+            "car_age_bucket",
+            "premium_ratio"
+          ],
+          "row_count": 30,
+          "preview": [
+            {
+              "sale_id": 1,
+              "vin": null,
+              "year": null,
+              "car_age": 0,
+              "make": null,
+              "model": null,
+              "trim": null,
+              "body_raw": null,
+              "body_type": null,
+              "transmission": null,
+              "state": null,
+              "condition": null,
+              "condition_raw": null,
+              "odometer": null,
+              "color": null,
+              "interior": null,
+              "seller_id": null,
+              "mmr": 1000.0,
+              "selling_price": 0.0,
+              "sale_date": "2015-01-01",
+              "make_cn": null,
+              "make_tier": null,
+              "origin": null,
+              "seller_name": null,
+              "seller_type": null,
+              "state_cn": null,
+              "region": null,
+              "region_cn": null,
+              "country": null,
+              "body_type_cn": null,
+              "sale_month": "2015-01-01",
+              "sale_quarter": "2015Q1",
+              "car_age_bucket": "0-3",
+              "premium_ratio": 0.0
+            },
+            {
+              "sale_id": 2,
+              "vin": null,
+              "year": null,
+              "car_age": 1,
+              "make": null,
+              "model": null,
+              "trim": null,
+              "body_raw": null,
+              "body_type": null,
+              "transmission": null,
+              "state": null,
+              "condition": null,
+              "condition_raw": null,
+              "odometer": null,
+              "color": null,
+              "interior": null,
+              "seller_id": null,
+              "mmr": 1000.0,
+              "selling_price": 100.0,
+              "sale_date": "2015-01-01",
+              "make_cn": null,
+              "make_tier": null,
+              "origin": null,
+              "seller_name": null,
+              "seller_type": null,
+              "state_cn": null,
+              "region": null,
+              "region_cn": null,
+              "country": null,
+              "body_type_cn": null,
+              "sale_month": "2015-01-01",
+              "sale_quarter": "2015Q1",
+              "car_age_bucket": "0-3",
+              "premium_ratio": 0.1
+            }
+          ],
+          "truncated": true,
+          "storage_capped": false,
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "DELETE FROM sales"
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "forbidden",
+            "message": "包含禁止的关键词：DELETE；只允许一条 SELECT/WITH 只读语句",
+            "retryable": false
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT 1; SELECT 2"
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "forbidden",
+            "message": "只允许一条语句，检测到多条语句或空语句",
+            "retryable": false
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT * FROM absent"
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "syntax_error",
+            "message": "Catalog Error: Table with name absent does not exist!\nDid you mean \"pg_settings\"?\n\nLINE 1: SELECT * FROM absent\n                      ^^^^^^",
+            "retryable": true
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT FROM"
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "syntax_error",
+            "message": "Parser Error: syntax error at or near \"FROM\"\n\nLINE 1: SELECT FROM\n               ^^^^",
+            "retryable": true
+          }
+        }
+      },
+      {
+        "tool": "run_python",
+        "args": {
+          "code": "result = 42"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "stdout": "",
+          "result_ref": "r_00000003",
+          "result_preview": [
+            {
+              "value": 42
+            }
+          ],
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "tool": "run_python",
+        "args": {
+          "code": "import socket\nsocket.create_connection(('example.com', 80))"
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "syntax_error",
+            "message": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n    exec(compile(config['code'], '<agent_code>', 'exec'), namespace)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<agent_code>\", line 2, in <module>\n  File \"<string>\", line 9, in blocked\n    raise RuntimeError('Harness 禁止网络连接')\nRuntimeError: Harness 禁止网络连接",
+            "retryable": true
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT car_age, AVG(selling_price) AS mean FROM sales_enriched GROUP BY car_age ORDER BY car_age"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "result_ref": "r_00000004",
+          "columns": [
+            "car_age",
+            "mean"
+          ],
+          "row_count": 15,
+          "preview": [
+            {
+              "car_age": 0,
+              "mean": 750.0
+            },
+            {
+              "car_age": 1,
+              "mean": 850.0
+            },
+            {
+              "car_age": 2,
+              "mean": 950.0
+            },
+            {
+              "car_age": 3,
+              "mean": 1050.0
+            },
+            {
+              "car_age": 4,
+              "mean": 1150.0
+            },
+            {
+              "car_age": 5,
+              "mean": 1250.0
+            },
+            {
+              "car_age": 6,
+              "mean": 1350.0
+            },
+            {
+              "car_age": 7,
+              "mean": 1450.0
+            },
+            {
+              "car_age": 8,
+              "mean": 1550.0
+            },
+            {
+              "car_age": 9,
+              "mean": 1650.0
+            },
+            {
+              "car_age": 10,
+              "mean": 1750.0
+            },
+            {
+              "car_age": 11,
+              "mean": 1850.0
+            },
+            {
+              "car_age": 12,
+              "mean": 1950.0
+            },
+            {
+              "car_age": 13,
+              "mean": 2050.0
+            },
+            {
+              "car_age": 14,
+              "mean": 2150.0
+            }
+          ],
+          "truncated": false,
+          "storage_capped": false,
+          "elapsed_s": 0.0
+        }
+      },
+      {
+        "tool": "make_chart",
+        "args": {
+          "result_ref": "r_00000004",
+          "chart_spec": {
+            "type": "bar",
+            "x": "car_age",
+            "y": "mean",
+            "series": null,
+            "title": "均价"
+          }
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "chart_path": "<temporary>/tools/runs/unit/charts/0000000a000000000000000000000000.png"
+        }
+      },
+      {
+        "tool": "make_chart",
+        "args": {
+          "result_ref": "r_00000004",
+          "chart_spec": {
+            "type": "invalid",
+            "x": "car_age",
+            "y": "mean",
+            "series": null,
+            "title": "均价"
+          }
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "invalid_input",
+            "message": "参数枚举值不合法",
+            "retryable": true
+          }
+        }
+      },
+      {
+        "tool": "absent_tool",
+        "args": {},
+        "result": {
+          "ok": false,
+          "error": {
+            "type": "not_found",
+            "message": "未知工具: absent_tool",
+            "retryable": true
+          }
+        }
+      }
+    ],
+    "forbidden": {
+      "ok": false,
+      "error": {
+        "type": "forbidden",
+        "message": "工具未获允许: describe_schema",
+        "retryable": false
+      }
+    },
+    "schemas": [
+      {
+        "type": "function",
+        "function": {
+          "name": "metrics_lookup",
+          "description": "查询指标、维度和时间口径的标准定义，按名称、中文名和同义词匹配，query 传 \"*\" 返回全部条目。问题里出现任何指标说法（如均价、溢价率）或时间说法（如上个季度、最近 90 天）时，先调用它再写 SQL。写 SQL 时必须原样使用返回定义中的 sql 表达式，时间口径直接使用返回的 start、end 日期。返回的 data_context 给出数据的日期范围和稀疏区间，比较跨越稀疏区间时要在回答中说明。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "top_k": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 5
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "describe_schema",
+          "description": "返回 sales_enriched 视图的全部列名、类型和中文说明，不需要参数。不确定列名、列类型或某个字段是否存在时调用。所有查询都只针对 sales_enriched 这一个视图，不要查询其他表。",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "run_sql",
+          "description": "对 sales_enriched 执行一条只读的 SELECT 或 WITH 查询，完整结果保存为 result_ref。聚合、分组、筛选尽量在 SQL 里完成，不要取整张明细表。preview 只显示前 max_rows 行（最多 200 行），完整结果用 result_ref 交给 run_python 或 make_chart；结果最多保存 100000 行，超出时 storage_capped 为 true。出错时根据报错信息修改 SQL 再试，不要原样重试。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "sql": {
+                "type": "string"
+              },
+              "max_rows": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 50
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "run_python",
+          "description": "对 result_ref 指向的数据做 SQL 不方便完成的计算，例如回归、分桶后再加工、多步统计。inputs 列出要用的 result_ref，每个都以 DataFrame 变量 df_<ref> 提供，已导入 pd 和 np。把结果赋值给变量 result（DataFrame、Series、标量或 dict）即可保存为新的 result_ref，print 的内容会作为 stdout 返回。代码不能联网，超时 30 秒。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "make_chart",
+          "description": "用 result_ref 指向的数据画柱状图（bar）、折线图（line）或散点图（scatter），输出 PNG 路径。需要展示对比或趋势时调用，数据先用 run_sql 或 run_python 准备好。chart_spec 的 x、y（以及非空的 series）必须是结果中已存在的列名，title 可以用中文。",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "result_ref": {
+                "type": "string"
+              },
+              "chart_spec": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "bar",
+                      "line",
+                      "scatter"
+                    ]
+                  },
+                  "x": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "x",
+                  "y",
+                  "title",
+                  "series"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "result_ref",
+              "chart_spec"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "mcp_list_tools": {
+      "meta": null,
+      "ttl_ms": 0,
+      "cache_scope": "private",
+      "next_cursor": null,
+      "tools": [
+        {
+          "name": "metrics_lookup",
+          "title": null,
+          "description": "查询指标、维度和时间口径的标准定义，按名称、中文名和同义词匹配，query 传 \"*\" 返回全部条目。问题里出现任何指标说法（如均价、溢价率）或时间说法（如上个季度、最近 90 天）时，先调用它再写 SQL。写 SQL 时必须原样使用返回定义中的 sql 表达式，时间口径直接使用返回的 start、end 日期。返回的 data_context 给出数据的日期范围和稀疏区间，比较跨越稀疏区间时要在回答中说明。",
+          "input_schema": {
+            "properties": {
+              "query": {
+                "type": "string"
+              },
+              "top_k": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 5
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "execution": null,
+          "output_schema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null
+        },
+        {
+          "name": "describe_schema",
+          "title": null,
+          "description": "返回 sales_enriched 视图的全部列名、类型和中文说明，不需要参数。不确定列名、列类型或某个字段是否存在时调用。所有查询都只针对 sales_enriched 这一个视图，不要查询其他表。",
+          "input_schema": {
+            "properties": {},
+            "required": [],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "execution": null,
+          "output_schema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null
+        },
+        {
+          "name": "run_sql",
+          "title": null,
+          "description": "对 sales_enriched 执行一条只读的 SELECT 或 WITH 查询，完整结果保存为 result_ref。聚合、分组、筛选尽量在 SQL 里完成，不要取整张明细表。preview 只显示前 max_rows 行（最多 200 行），完整结果用 result_ref 交给 run_python 或 make_chart；结果最多保存 100000 行，超出时 storage_capped 为 true。出错时根据报错信息修改 SQL 再试，不要原样重试。",
+          "input_schema": {
+            "properties": {
+              "sql": {
+                "type": "string"
+              },
+              "max_rows": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 50
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "execution": null,
+          "output_schema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null
+        },
+        {
+          "name": "run_python",
+          "title": null,
+          "description": "对 result_ref 指向的数据做 SQL 不方便完成的计算，例如回归、分桶后再加工、多步统计。inputs 列出要用的 result_ref，每个都以 DataFrame 变量 df_<ref> 提供，已导入 pd 和 np。把结果赋值给变量 result（DataFrame、Series、标量或 dict）即可保存为新的 result_ref，print 的内容会作为 stdout 返回。代码不能联网，超时 30 秒。",
+          "input_schema": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "execution": null,
+          "output_schema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null
+        },
+        {
+          "name": "make_chart",
+          "title": null,
+          "description": "用 result_ref 指向的数据画柱状图（bar）、折线图（line）或散点图（scatter），输出 PNG 路径。需要展示对比或趋势时调用，数据先用 run_sql 或 run_python 准备好。chart_spec 的 x、y（以及非空的 series）必须是结果中已存在的列名，title 可以用中文。",
+          "input_schema": {
+            "properties": {
+              "result_ref": {
+                "type": "string"
+              },
+              "chart_spec": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "bar",
+                      "line",
+                      "scatter"
+                    ]
+                  },
+                  "x": {
+                    "type": "string"
+                  },
+                  "y": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "x",
+                  "y",
+                  "title",
+                  "series"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "result_ref",
+              "chart_spec"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "execution": null,
+          "output_schema": null,
+          "icons": null,
+          "annotations": null,
+          "meta": null
+        }
+      ],
+      "result_type": "complete"
+    },
+    "mcp_calls": [
+      {
+        "tool": "describe_schema",
+        "args": {},
+        "result": {
+          "ok": true,
+          "error": null,
+          "view": "sales_enriched",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "INTEGER",
+              "description": "成交记录编号，按清洗后的原文件顺序从 1 开始，每行唯一",
+              "values": null
+            },
+            {
+              "name": "vin",
+              "type": "VARCHAR",
+              "description": "车辆识别码（小写）；同一辆车可能多次成交，不去重",
+              "values": null
+            },
+            {
+              "name": "year",
+              "type": "INTEGER",
+              "description": "年款（1982–2015）",
+              "values": null
+            },
+            {
+              "name": "car_age",
+              "type": "INTEGER",
+              "description": "车龄（年）= max(0, 成交年份 − 年款)，取值 0–33",
+              "values": null
+            },
+            {
+              "name": "make",
+              "type": "VARCHAR",
+              "description": "品牌规范名（英文，如 Toyota、Ford），已合并大小写和别名；约 1.0 万行为空；中文名见 make_cn",
+              "values": null
+            },
+            {
+              "name": "model",
+              "type": "VARCHAR",
+              "description": "车型规范写法（英文，如 Camry、Altima），大小写不同的写法已统一；没有中文名",
+              "values": null
+            },
+            {
+              "name": "trim",
+              "type": "VARCHAR",
+              "description": "配置版本（如 LX、SE），规范写法规则同车型",
+              "values": null
+            },
+            {
+              "name": "body_type",
+              "type": "VARCHAR",
+              "description": "车身大类；约 1.3 万行为空（原值缺失或无法归类）；中文名见 body_type_cn",
+              "values": {
+                "Sedan": "轿车",
+                "SUV": "SUV",
+                "Pickup": "皮卡",
+                "Minivan": "MPV",
+                "Van": "厢式车",
+                "Coupe": "轿跑",
+                "Convertible": "敞篷车",
+                "Hatchback": "两厢车",
+                "Wagon": "旅行车"
+              }
+            },
+            {
+              "name": "transmission",
+              "type": "VARCHAR",
+              "description": "变速箱；约 6.5 万行为空",
+              "values": {
+                "automatic": "自动挡",
+                "manual": "手动挡"
+              }
+            },
+            {
+              "name": "state",
+              "type": "VARCHAR",
+              "description": "州/省代码（小写两字母，如 fl 佛罗里达、ca 加利福尼亚），含美国各州、波多黎各和加拿大省份；中文名见 state_cn",
+              "values": null
+            },
+            {
+              "name": "condition",
+              "type": "DOUBLE",
+              "description": "车况评分，已统一为 10–50 分，越高越好；约 1.2 万行为空",
+              "values": null
+            },
+            {
+              "name": "odometer",
+              "type": "DOUBLE",
+              "description": "里程（英里）；原始的 999999 和 ≤0 已记为空",
+              "values": null
+            },
+            {
+              "name": "color",
+              "type": "VARCHAR",
+              "description": "车身颜色（小写英文，如 black、white）；原始的「—」已记为空",
+              "values": null
+            },
+            {
+              "name": "interior",
+              "type": "VARCHAR",
+              "description": "内饰颜色（小写英文，如 black、gray）；原始的「—」已记为空",
+              "values": null
+            },
+            {
+              "name": "mmr",
+              "type": "DOUBLE",
+              "description": "市场估值（MMR，美元），是行情估值，不是成交价",
+              "values": null
+            },
+            {
+              "name": "selling_price",
+              "type": "DOUBLE",
+              "description": "成交价（美元）；极低价格（最低 1 美元）保留未剔除",
+              "values": null
+            },
+            {
+              "name": "sale_date",
+              "type": "DATE",
+              "description": "成交日期，2014-01-01 至 2015-07-21；成交主要集中在 2014-12 至 2015-07，稀疏时段见 metrics_lookup 返回的 sparse_periods",
+              "values": null
+            },
+            {
+              "name": "make_cn",
+              "type": "VARCHAR",
+              "description": "品牌中文名（如 丰田、福特）",
+              "values": null
+            },
+            {
+              "name": "make_tier",
+              "type": "VARCHAR",
+              "description": "品牌档次",
+              "values": {
+                "luxury": "豪华",
+                "mainstream": "主流",
+                "other": "非乘用车品牌"
+              }
+            },
+            {
+              "name": "origin",
+              "type": "VARCHAR",
+              "description": "品牌所属国家（产地系别）",
+              "values": {
+                "us": "美国",
+                "japan": "日本",
+                "germany": "德国",
+                "korea": "韩国",
+                "uk": "英国",
+                "sweden": "瑞典",
+                "italy": "意大利",
+                "other": "其他"
+              }
+            },
+            {
+              "name": "seller_name",
+              "type": "VARCHAR",
+              "description": "卖方名称；同一卖方的不同写法已归并，取出现次数最多的写法",
+              "values": null
+            },
+            {
+              "name": "seller_type",
+              "type": "VARCHAR",
+              "description": "卖方类型",
+              "values": {
+                "finance": "金融机构",
+                "manufacturer": "厂商及其再营销部门",
+                "rental": "租车公司",
+                "fleet": "车队",
+                "dealer": "车商",
+                "other": "其他"
+              }
+            },
+            {
+              "name": "state_cn",
+              "type": "VARCHAR",
+              "description": "州/省中文名（如 佛罗里达、安大略）",
+              "values": null
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR",
+              "description": "大区（美国按人口普查局四大区划分）",
+              "values": {
+                "northeast": "美国东北部",
+                "midwest": "美国中西部",
+                "south": "美国南部",
+                "west": "美国西部",
+                "territory": "美国属地",
+                "canada": "加拿大"
+              }
+            },
+            {
+              "name": "region_cn",
+              "type": "VARCHAR",
+              "description": "大区中文名，与 region 一一对应",
+              "values": {
+                "东北部": "东北部（region=northeast）",
+                "中西部": "中西部（region=midwest）",
+                "南部": "南部（region=south）",
+                "西部": "西部（region=west）",
+                "美国属地": "美国属地（region=territory）",
+                "加拿大": "加拿大（region=canada）"
+              }
+            },
+            {
+              "name": "country",
+              "type": "VARCHAR",
+              "description": "国家",
+              "values": {
+                "US": "美国",
+                "CA": "加拿大"
+              }
+            },
+            {
+              "name": "body_type_cn",
+              "type": "VARCHAR",
+              "description": "车身大类中文名，与 body_type 一一对应",
+              "values": {
+                "轿车": "轿车（body_type=Sedan）",
+                "SUV": "SUV（body_type=SUV）",
+                "皮卡": "皮卡（body_type=Pickup）",
+                "MPV": "MPV（body_type=Minivan）",
+                "厢式车": "厢式车（body_type=Van）",
+                "轿跑": "轿跑（body_type=Coupe）",
+                "敞篷车": "敞篷车（body_type=Convertible）",
+                "两厢车": "两厢车（body_type=Hatchback）",
+                "旅行车": "旅行车（body_type=Wagon）"
+              }
+            },
+            {
+              "name": "sale_month",
+              "type": "DATE",
+              "description": "成交月份（DATE，取当月 1 日，如 2015-02-01）",
+              "values": null
+            },
+            {
+              "name": "sale_quarter",
+              "type": "VARCHAR",
+              "description": "成交季度（字符串，如 2015Q1）",
+              "values": {
+                "2014Q1": "2014 年第一季度",
+                "2014Q4": "2014 年第四季度",
+                "2015Q1": "2015 年第一季度",
+                "2015Q2": "2015 年第二季度",
+                "2015Q3": "2015 年第三季度"
+              }
+            },
+            {
+              "name": "car_age_bucket",
+              "type": "VARCHAR",
+              "description": "车龄段，边界包含在前一段",
+              "values": {
+                "0-3": "0–3 年",
+                "4-6": "4–6 年",
+                "7-10": "7–10 年",
+                "11+": "11 年及以上"
+              }
+            },
+            {
+              "name": "premium_ratio",
+              "type": "DOUBLE",
+              "description": "成交价 ÷ 市场估值（mmr > 0 时计算）；1 表示按估值成交，大于 1 为溢价，小于 1 为折价",
+              "values": null
+            }
+          ]
+        }
+      },
+      {
+        "tool": "metrics_lookup",
+        "args": {
+          "query": "*"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "matches": [
+            {
+              "kind": "time_range",
+              "name": "all",
+              "label": "全部数据",
+              "score": 1.0,
+              "definition": {
+                "name": "all",
+                "label": "全部数据",
+                "definition": "全部"
+              },
+              "start": "2015-01-01",
+              "end": "2015-07-21"
+            },
+            {
+              "kind": "metric",
+              "name": "avg_deal_price",
+              "label": "平均成交价",
+              "score": 1.0,
+              "definition": {
+                "name": "avg_deal_price",
+                "label": "平均成交价",
+                "synonyms": [
+                  "均价"
+                ],
+                "notes": "测试指标",
+                "sql": "AVG(selling_price)",
+                "unit": "USD",
+                "default_time_range": "all",
+                "requires_group_by": false
+              }
+            },
+            {
+              "kind": "dimension",
+              "name": "car_age",
+              "label": "车龄",
+              "score": 1.0,
+              "definition": {
+                "name": "car_age",
+                "label": "车龄",
+                "synonyms": [],
+                "notes": "测试维度",
+                "column": "car_age"
+              }
+            },
+            {
+              "kind": "time_range",
+              "name": "last_quarter",
+              "label": "上个季度",
+              "score": 1.0,
+              "definition": {
+                "name": "last_quarter",
+                "label": "上个季度",
+                "definition": "最近完整季度"
+              },
+              "start": "2015-04-01",
+              "end": "2015-06-30"
+            }
+          ],
+          "data_context": {
+            "data_min_date": "2015-01-01",
+            "data_max_date": "2015-07-21",
+            "sparse_periods": []
+          }
+        }
+      },
+      {
+        "tool": "run_sql",
+        "args": {
+          "sql": "SELECT AVG(selling_price) AS mean FROM sales_enriched"
+        },
+        "result": {
+          "ok": true,
+          "error": null,
+          "result_ref": "r_00000005",
+          "columns": [
+            "mean"
+          ],
+          "row_count": 1,
+          "preview": [
+            {
+              "mean": 1450.0
+            }
+          ],
+          "truncated": false,
+          "storage_capped": false,
+          "elapsed_s": 0.0
+        }
+      }
+    ]
+  }
+}

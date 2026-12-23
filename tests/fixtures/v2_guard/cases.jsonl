@@ -1,0 +1,76 @@
+{"id": "case_01", "sql": "SELECT * FROM deals d JOIN auction_lots l ON d.lot_id=l.lot_id", "label": "ok", "note": "成交到上拍"}
+{"id": "case_02", "sql": "SELECT * FROM auction_lots l JOIN vehicles v ON l.vin=v.vin", "label": "ok", "note": "上拍到车辆"}
+{"id": "case_03", "sql": "SELECT * FROM auction_lots l LEFT JOIN inspections i ON l.inspection_id=i.inspection_id", "label": "ok", "note": "上拍到检测"}
+{"id": "case_04", "sql": "SELECT * FROM inspections i JOIN vehicles v ON LOWER(i.vin)=v.vin", "label": "ok", "note": "检测规范车辆标识"}
+{"id": "case_05", "sql": "SELECT * FROM auction_lots l LEFT JOIN sellers s ON l.seller_id=s.seller_id", "label": "ok", "note": "卖方关联"}
+{"id": "case_06", "sql": "SELECT * FROM auction_lots l LEFT JOIN regions r ON l.state=r.state", "label": "ok", "note": "地区关联"}
+{"id": "case_07", "sql": "SELECT * FROM vehicles v LEFT JOIN makes m ON v.make=m.make", "label": "ok", "note": "品牌关联"}
+{"id": "case_08", "sql": "SELECT * FROM vehicles v LEFT JOIN body_types b ON v.body_type=b.body_type", "label": "ok", "note": "车身关联"}
+{"id": "case_09", "sql": "SELECT * FROM deals x JOIN auction_lots y ON y.lot_id=x.lot_id", "label": "ok", "note": "颠倒等值两侧"}
+{"id": "case_10", "sql": "SELECT * FROM deals x JOIN auction_lots y ON y.lot_id=x.lot_id AND x.status='completed'", "label": "ok", "note": "附加合取条件"}
+{"id": "case_11", "sql": "SELECT * FROM inspections report JOIN vehicles car ON car.vin=LOWER(report.vin)", "label": "ok", "note": "任意别名与逆序"}
+{"id": "case_12", "sql": "WITH x AS (SELECT * FROM deals) SELECT * FROM x JOIN auction_lots a ON x.lot_id=a.lot_id", "label": "ok", "note": "公共表关联"}
+{"id": "case_13", "sql": "SELECT * FROM (SELECT * FROM auction_lots) x JOIN vehicles v ON x.vin=v.vin", "label": "ok", "note": "子查询关联"}
+{"id": "case_14", "sql": "SELECT * FROM meta", "label": "ok", "note": "元数据单表"}
+{"id": "case_15", "sql": "SELECT value FROM meta WHERE key='data_max_date'", "label": "ok", "note": "元数据条件"}
+{"id": "case_16", "sql": "SELECT COUNT(*) FROM deals WHERE status='completed'", "label": "ok", "note": "有效成交计数"}
+{"id": "case_17", "sql": "SELECT AVG(d.hammer_price) FROM deals d WHERE d.status='completed'", "label": "ok", "note": "有效成交均价"}
+{"id": "case_18", "sql": "SELECT SUM(d.hammer_price) FILTER (WHERE d.status='completed') FROM deals d", "label": "ok", "note": "聚合过滤"}
+{"id": "case_19", "sql": "SELECT SUM(CASE WHEN d.status='completed' THEN d.hammer_price ELSE 0 END) FROM deals d", "label": "ok", "note": "条件聚合"}
+{"id": "case_20", "sql": "SELECT COUNT(*) FROM deals d JOIN auction_lots l ON d.lot_id=l.lot_id AND d.status='completed'", "label": "ok", "note": "连接条件中的成交状态"}
+{"id": "case_21", "sql": "SELECT COUNT(DISTINCT v.vin) FROM vehicles v JOIN auction_lots l ON l.vin=v.vin", "label": "ok", "note": "一端主键去重"}
+{"id": "case_22", "sql": "SELECT COUNT(*) FROM inspections", "label": "ok", "note": "检测计数"}
+{"id": "case_23", "sql": "SELECT * FROM vehicles UNION ALL SELECT * FROM vehicles", "label": "ok", "note": "联合分支"}
+{"id": "case_24", "sql": "SELECT COUNT(*) FROM deals WHERE status='completed' UNION ALL SELECT COUNT(*) FROM deals WHERE status='cancelled'", "label": "ok", "note": "联合聚合"}
+{"id": "case_25", "sql": "WITH x AS (SELECT COUNT(*) AS n FROM deals WHERE status='completed') SELECT n FROM x", "label": "ok", "note": "公共表内聚合"}
+{"id": "case_26", "sql": "SELECT (SELECT COUNT(*) FROM deals WHERE status='completed') AS n", "label": "ok", "note": "标量子查询"}
+{"id": "case_27", "sql": "SELECT * FROM auction_lots JOIN sellers USING(seller_id)", "label": "ok", "note": "已声明同名列"}
+{"id": "case_28", "sql": "SELECT * FROM vehicles JOIN makes USING(make)", "label": "ok", "note": "品牌同名列"}
+{"id": "case_29", "sql": "SELECT * FROM auction_lots a JOIN inspections b ON b.inspection_id=a.inspection_id AND b.damage_count=0", "label": "ok", "note": "检测合取条件"}
+{"id": "case_30", "sql": "SELECT \"Car\".vin FROM vehicles \"Car\" JOIN makes \"Brand\" ON \"Car\".make=\"Brand\".make", "label": "ok", "note": "引用别名"}
+{"id": "case_31", "sql": "SELECT * FROM sales", "label": "R1", "note": "未授权旧表"}
+{"id": "case_32", "sql": "SELECT * FROM sales_enriched", "label": "R1", "note": "未授权旧视图"}
+{"id": "case_33", "sql": "SELECT * FROM missing", "label": "R1", "note": "未知表"}
+{"id": "case_34", "sql": "SELECT * FROM meta, deals", "label": "R1", "note": "元数据混合查询"}
+{"id": "case_35", "sql": "SELECT * FROM range(3)", "label": "R1", "note": "表函数"}
+{"id": "case_36", "sql": "WITH x AS (SELECT * FROM missing) SELECT * FROM x", "label": "R1", "note": "公共表未知来源"}
+{"id": "case_37", "sql": "SELECT * FROM deals d JOIN auction_lots l ON d.deal_id=l.lot_id", "label": "R2", "note": "未声明列对"}
+{"id": "case_38", "sql": "SELECT * FROM deals CROSS JOIN auction_lots", "label": "R2", "note": "交叉连接"}
+{"id": "case_39", "sql": "SELECT * FROM vehicles, makes", "label": "R2", "note": "逗号连接"}
+{"id": "case_40", "sql": "SELECT * FROM vehicles v JOIN makes m ON v.model=m.make", "label": "R2", "note": "品牌错误列"}
+{"id": "case_41", "sql": "SELECT * FROM inspections i JOIN vehicles v ON i.vin=v.vin", "label": "R2", "note": "缺少规范化函数"}
+{"id": "case_42", "sql": "SELECT * FROM vehicles v JOIN auction_lots l USING(vin, model)", "label": "R2", "note": "含未声明列"}
+{"id": "case_43", "sql": "SELECT * FROM inspections i JOIN auction_lots l ON i.vin=l.vin", "label": "R3", "note": "检测上拍直接标识关联"}
+{"id": "case_44", "sql": "SELECT * FROM auction_lots a JOIN inspections z ON a.vin=LOWER(z.vin)", "label": "R3", "note": "规范化仍不能直连上拍"}
+{"id": "case_45", "sql": "SELECT * FROM auction_lots a, inspections b WHERE a.vin=b.vin", "label": "R3", "note": "逗号直接关联"}
+{"id": "case_46", "sql": "WITH x AS (SELECT * FROM inspections) SELECT * FROM x JOIN auction_lots l ON x.vin=l.vin", "label": "R3", "note": "公共表直接关联"}
+{"id": "case_47", "sql": "SELECT * FROM (SELECT * FROM auction_lots) x JOIN inspections i ON x.vin=i.vin", "label": "R3", "note": "子查询直接关联"}
+{"id": "case_48", "sql": "SELECT l.lot_id FROM auction_lots l JOIN inspections i ON i.vin=l.vin UNION ALL SELECT lot_id FROM auction_lots", "label": "R3", "note": "联合分支直接关联"}
+{"id": "case_49", "sql": "SELECT COUNT(v.vin) FROM vehicles v JOIN auction_lots l ON l.vin=v.vin", "label": "R4", "note": "车辆重复计数"}
+{"id": "case_50", "sql": "SELECT AVG(v.year) FROM vehicles v JOIN auction_lots l ON l.vin=v.vin", "label": "R4", "note": "车辆年款重复加权"}
+{"id": "case_51", "sql": "SELECT SUM(s.deal_count) FROM sellers s JOIN auction_lots l ON l.seller_id=s.seller_id", "label": "R4", "note": "卖方计数放大"}
+{"id": "case_52", "sql": "SELECT COUNT(r.state) FROM regions r JOIN auction_lots l ON l.state=r.state", "label": "R4", "note": "地区重复计数"}
+{"id": "case_53", "sql": "SELECT COUNT(m.make) FROM makes m JOIN vehicles v ON v.make=m.make", "label": "R4", "note": "品牌重复计数"}
+{"id": "case_54", "sql": "SELECT AVG(i.odometer) FROM inspections i JOIN auction_lots l ON l.inspection_id=i.inspection_id", "label": "R4", "note": "检测均值重复加权"}
+{"id": "case_55", "sql": "SELECT COUNT(*) FROM deals", "label": "R5", "note": "成交状态缺失"}
+{"id": "case_56", "sql": "SELECT SUM(hammer_price) FROM deals", "label": "R5", "note": "成交金额未限定状态"}
+{"id": "case_57", "sql": "SELECT AVG(d.buyer_total) FROM deals d", "label": "R5", "note": "买方实付未限定状态"}
+{"id": "case_58", "sql": "SELECT MEDIAN(d.hammer_price) FROM deals d", "label": "R5", "note": "中位价未限定状态"}
+{"id": "case_59", "sql": "WITH x AS (SELECT SUM(hammer_price) FROM deals) SELECT * FROM x", "label": "R5", "note": "公共表聚合状态缺失"}
+{"id": "case_60", "sql": "SELECT (SELECT COUNT(*) FROM deals) AS n", "label": "R5", "note": "标量子查询状态缺失"}
+{"id": "case_61", "sql": "SELECT AVG(l.high_bid) FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin", "label": "R4", "note": "上拍经车辆连接多份检测，上拍出价均值可能重复加权"}
+{"id": "case_62", "sql": "SELECT SUM(l.high_bid) FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin", "label": "R4", "note": "上拍经车辆连接多份检测，上拍出价合计可能重复计入"}
+{"id": "case_63", "sql": "SELECT AVG(l.high_bid) FROM inspections i JOIN vehicles v ON LOWER(i.vin)=v.vin JOIN auction_lots l ON l.vin=v.vin", "label": "R4", "note": "反向书写顺序的上拍均值"}
+{"id": "case_64", "sql": "SELECT AVG(i.odometer) FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin", "label": "R4", "note": "上拍与检测互相复制检测里程"}
+{"id": "case_65", "sql": "WITH x AS (SELECT l.high_bid AS price FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin) SELECT AVG(price) FROM x", "label": "R4", "note": "公共表改名列保留上拍复制风险"}
+{"id": "case_66", "sql": "SELECT SUM(x.mileage) FROM (SELECT i.odometer AS mileage FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin) x", "label": "R4", "note": "子查询改名列保留检测复制风险"}
+{"id": "case_67", "sql": "WITH x AS (SELECT l.high_bid AS price FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin UNION ALL SELECT high_bid AS price FROM auction_lots) SELECT AVG(price) FROM x", "label": "R4", "note": "联合首分支保留复制风险"}
+{"id": "case_68", "sql": "WITH x AS (SELECT high_bid AS price FROM auction_lots UNION ALL SELECT l.high_bid AS price FROM inspections i JOIN vehicles v ON LOWER(i.vin)=v.vin JOIN auction_lots l ON l.vin=v.vin) SELECT SUM(price) FROM x", "label": "R4", "note": "联合后分支保留复制风险"}
+{"id": "case_69", "sql": "SELECT COUNT(DISTINCT l.lot_id) FROM inspections i JOIN vehicles v ON LOWER(i.vin)=v.vin JOIN auction_lots l ON l.vin=v.vin", "label": "ok", "note": "反向顺序按上拍主键去重"}
+{"id": "case_70", "sql": "SELECT COUNT(DISTINCT i.inspection_id) FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin", "label": "ok", "note": "互相复制后按检测主键去重"}
+{"id": "case_71", "sql": "WITH x AS (SELECT l.lot_id AS id FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin) SELECT COUNT(DISTINCT id) FROM x", "label": "ok", "note": "外层按改名主键去重"}
+{"id": "case_72", "sql": "SELECT AVG(l.high_bid) FROM auction_lots l JOIN inspections i ON l.inspection_id=i.inspection_id", "label": "ok", "note": "上拍按检测主键关联无上拍扇出"}
+{"id": "case_73", "sql": "SELECT AVG(l.high_bid) FROM deals d JOIN auction_lots l ON d.lot_id=l.lot_id WHERE d.status='completed'", "label": "ok", "note": "一对一成交上拍关联"}
+{"id": "case_74", "sql": "WITH x AS (SELECT DISTINCT l.lot_id,l.high_bid AS price FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin) SELECT AVG(price) FROM x", "label": "ok", "note": "按上拍主键及自身列去重恢复粒度"}
+{"id": "case_75", "sql": "WITH x AS (SELECT l.lot_id,l.high_bid AS price FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin GROUP BY l.lot_id,l.high_bid) SELECT SUM(price) FROM x", "label": "ok", "note": "按上拍主键及自身列分组恢复粒度"}
+{"id": "case_76", "sql": "WITH x AS (SELECT DISTINCT l.lot_id,l.high_bid AS price,i.inspection_id FROM auction_lots l JOIN vehicles v ON l.vin=v.vin JOIN inspections i ON LOWER(i.vin)=v.vin) SELECT AVG(price) FROM x", "label": "R4", "note": "保留检测主键的去重未恢复上拍粒度"}

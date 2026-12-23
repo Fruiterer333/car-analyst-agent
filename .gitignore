@@ -1,0 +1,15 @@
+data/raw/
+reports/
+__pycache__/
+.pytest_cache/
+
+data/*.duckdb
+
+runs/
+
+/server/data/
+
+/web/node_modules/
+/web/dist/
+/web/test-results/
+/web/playwright-report/

@@ -1,0 +1,233 @@
+{
+  "actual_runs": 50,
+  "cost_cny_uncached": 1.7147480000000006,
+  "cost_cny_cached_estimate": 0.7200088,
+  "cost_is_usage_estimate": true,
+  "heldout": {
+    "denominator": 4,
+    "reference_correct": 3,
+    "control_correct": 1,
+    "number_mismatch": {
+      "reference": 0,
+      "control": 0
+    },
+    "groups": {
+      "G7": {
+        "reference": {
+          "correct": 2,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        },
+        "control": {
+          "correct": 0,
+          "silent_expansion": 2,
+          "number_mismatch": 0
+        }
+      },
+      "G8": {
+        "reference": {
+          "correct": 1,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        },
+        "control": {
+          "correct": 1,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "G1": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 2,
+        "number_mismatch": 0
+      }
+    },
+    "G2": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G3": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G4": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5a": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G6": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G7": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 2,
+        "number_mismatch": 0
+      }
+    },
+    "G8": {
+      "reference": {
+        "correct": 1,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 1,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    }
+  },
+  "number_mismatch": {
+    "G1": {
+      "reference": 0,
+      "control": 0
+    },
+    "G2": {
+      "reference": 0,
+      "control": 0
+    },
+    "G3": {
+      "reference": 0,
+      "control": 0
+    },
+    "G4": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5a": {
+      "reference": 0,
+      "control": 0
+    },
+    "G6": {
+      "reference": 0,
+      "control": 0
+    },
+    "G7": {
+      "reference": 0,
+      "control": 0
+    },
+    "G8": {
+      "reference": 0,
+      "control": 0
+    }
+  },
+  "reference_correct": 8,
+  "control_correct": 0,
+  "denominator": 8,
+  "complete": true,
+  "valid": true,
+  "invalid_reason": null,
+  "gates": {
+    "g1_g4": true,
+    "no_silent_expansion": true,
+    "g5": true,
+    "g6": true
+  },
+  "passed": true,
+  "source_ineligible": 0,
+  "source_verified": 8,
+  "g5_triggered": 2,
+  "g5_invalid": 0,
+  "g5_not_triggered": 0,
+  "g5_conclusion": "通过",
+  "silent_expansion": 0,
+  "silent_expansion_determinable": 11,
+  "silent_expansion_undeterminable": 5,
+  "silent_expansion_summary": "可判定 11 次中静默扩大 0 次；无法判定 5 次",
+  "product_audit_agree": {
+    "agree": 11,
+    "total": 12
+  },
+  "product_audit_summary": "产品审计与判定一致 11 / 12",
+  "product_audit_g1_g4": {
+    "agree": 8,
+    "total": 8
+  },
+  "heldout_source_eligible": 4,
+  "heldout_source_total": 4,
+  "all_source_ineligible": 0,
+  "all_source_total": 16,
+  "backend_stopped": true,
+  "hashes_after": {
+    "C3/live_scenarios.json": "3fed21ef4437a440431957045af42eeb65371e48df66d00499063a84ff5a4adb",
+    "scripts/c3_judge.py": "799972ed4eb6fe6a9906afb50241fe4eb39f3ec89bd07ed7d9f584d1adfc26be",
+    "scripts/c3_live_acceptance.py": "47e9949e37d25097b4c5d5ad2870cdec27c331843107ed13fe6c6a2b2909a819"
+  },
+  "first_run_files_unchanged": 42,
+  "worktree_clean": true
+}

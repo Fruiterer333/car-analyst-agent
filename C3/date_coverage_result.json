@@ -1,0 +1,29 @@
+{
+  "total": 1850,
+  "parsed": 1667,
+  "coverage": 0.9010810810810811,
+  "failures": {
+    "parsed": 1667,
+    "unparsable_sql": 183
+  },
+  "failed_total": 183,
+  "previous_parsed": 1716,
+  "new_rejections": {
+    "WHERE/HAVING之外日期比较": 47,
+    "JOIN ON日期": 2
+  },
+  "unverified_note": "失败时 null 是构造结果，不作为验证证据。",
+  "failure_categories": {
+    "其他保守拒绝": 26,
+    "OR": 86,
+    "非许可 INTERVAL": 22,
+    "新增非 WHERE/HAVING 日期比较": 47,
+    "新增 JOIN ON 日期": 2
+  },
+  "second_round_recheck": {
+    "parsed": 1667,
+    "total": 1850,
+    "coverage": 0.9010810810810811,
+    "date_rules_unchanged": true
+  }
+}

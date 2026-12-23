@@ -1,0 +1,86 @@
+# sales_enriched 的列说明（契约 3.5 节），相当于数据库的字段注释。
+# describe_schema 从这里读取 description 和 values；hidden: true 的列不返回，但 SQL 仍可查询。
+# 说明依据 docs/contract.md 第 2 节和 reports/build_report.md；空值数、取值范围按 2026-11-04 构建的数据库核对。
+columns:
+  - name: sale_id
+    description: 成交记录编号，按清洗后的原文件顺序从 1 开始，每行唯一
+  - name: vin
+    description: 车辆识别码（小写）；同一辆车可能多次成交，不去重
+  - name: year
+    description: 年款（1982–2015）
+  - name: car_age
+    description: 车龄（年）= max(0, 成交年份 − 年款)，取值 0–33
+  - name: make
+    description: 品牌规范名（英文，如 Toyota、Ford），已合并大小写和别名；约 1.0 万行为空；中文名见 make_cn
+  - name: model
+    description: 车型规范写法（英文，如 Camry、Altima），大小写不同的写法已统一；没有中文名
+  - name: trim
+    description: 配置版本（如 LX、SE），规范写法规则同车型
+  - name: body_raw
+    description: 原始车身描述（转小写），仅用于溯源；分析请用 body_type
+    hidden: true
+  - name: body_type
+    description: 车身大类；约 1.3 万行为空（原值缺失或无法归类）；中文名见 body_type_cn
+    values: {Sedan: 轿车, SUV: SUV, Pickup: 皮卡, Minivan: MPV, Van: 厢式车, Coupe: 轿跑, Convertible: 敞篷车, Hatchback: 两厢车, Wagon: 旅行车}
+  - name: transmission
+    description: 变速箱；约 6.5 万行为空
+    values: {automatic: 自动挡, manual: 手动挡}
+  - name: state
+    description: 州/省代码（小写两字母，如 fl 佛罗里达、ca 加利福尼亚），含美国各州、波多黎各和加拿大省份；中文名见 state_cn
+  - name: condition
+    description: 车况评分，已统一为 10–50 分，越高越好；约 1.2 万行为空
+  - name: condition_raw
+    description: 原始车况评分（1–5 分和 10–49 分两种量表混用），仅用于溯源；分析请用 condition
+    hidden: true
+  - name: odometer
+    description: 里程（英里）；原始的 999999 和 ≤0 已记为空
+  - name: color
+    description: 车身颜色（小写英文，如 black、white）；原始的「—」已记为空
+  - name: interior
+    description: 内饰颜色（小写英文，如 black、gray）；原始的「—」已记为空
+  - name: seller_id
+    description: 卖方编号，用于关联 sellers 表；分析请用 seller_name、seller_type
+    hidden: true
+  - name: mmr
+    description: 市场估值（MMR，美元），是行情估值，不是成交价
+  - name: selling_price
+    description: 成交价（美元）；极低价格（最低 1 美元）保留未剔除
+  - name: sale_date
+    description: 成交日期，2014-01-01 至 2015-07-21；成交主要集中在 2014-12 至 2015-07，稀疏时段见 metrics_lookup 返回的 sparse_periods
+  - name: make_cn
+    description: 品牌中文名（如 丰田、福特）
+  - name: make_tier
+    description: 品牌档次
+    values: {luxury: 豪华, mainstream: 主流, other: 非乘用车品牌}
+  - name: origin
+    description: 品牌所属国家（产地系别）
+    values: {us: 美国, japan: 日本, germany: 德国, korea: 韩国, uk: 英国, sweden: 瑞典, italy: 意大利, other: 其他}
+  - name: seller_name
+    description: 卖方名称；同一卖方的不同写法已归并，取出现次数最多的写法
+  - name: seller_type
+    description: 卖方类型
+    values: {finance: 金融机构, manufacturer: 厂商及其再营销部门, rental: 租车公司, fleet: 车队, dealer: 车商, other: 其他}
+  - name: state_cn
+    description: 州/省中文名（如 佛罗里达、安大略）
+  - name: region
+    description: 大区（美国按人口普查局四大区划分）
+    values: {northeast: 美国东北部, midwest: 美国中西部, south: 美国南部, west: 美国西部, territory: 美国属地, canada: 加拿大}
+  - name: region_cn
+    description: 大区中文名，与 region 一一对应
+    values: {东北部: 东北部（region=northeast）, 中西部: 中西部（region=midwest）, 南部: 南部（region=south）, 西部: 西部（region=west）, 美国属地: 美国属地（region=territory）, 加拿大: 加拿大（region=canada）}
+  - name: country
+    description: 国家
+    values: {US: 美国, CA: 加拿大}
+  - name: body_type_cn
+    description: 车身大类中文名，与 body_type 一一对应
+    values: {轿车: 轿车（body_type=Sedan）, SUV: SUV（body_type=SUV）, 皮卡: 皮卡（body_type=Pickup）, MPV: MPV（body_type=Minivan）, 厢式车: 厢式车（body_type=Van）, 轿跑: 轿跑（body_type=Coupe）, 敞篷车: 敞篷车（body_type=Convertible）, 两厢车: 两厢车（body_type=Hatchback）, 旅行车: 旅行车（body_type=Wagon）}
+  - name: sale_month
+    description: 成交月份（DATE，取当月 1 日，如 2015-02-01）
+  - name: sale_quarter
+    description: 成交季度（字符串，如 2015Q1）
+    values: {2014Q1: 2014 年第一季度, 2014Q4: 2014 年第四季度, 2015Q1: 2015 年第一季度, 2015Q2: 2015 年第二季度, 2015Q3: 2015 年第三季度}
+  - name: car_age_bucket
+    description: 车龄段，边界包含在前一段
+    values: {'0-3': 0–3 年, '4-6': 4–6 年, '7-10': 7–10 年, '11+': 11 年及以上}
+  - name: premium_ratio
+    description: 成交价 ÷ 市场估值（mmr > 0 时计算）；1 表示按估值成交，大于 1 为溢价，小于 1 为折价

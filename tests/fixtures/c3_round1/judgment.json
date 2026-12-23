@@ -1,0 +1,917 @@
+{
+  "paired": {
+    "G1": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 2,
+        "number_mismatch": 0
+      }
+    },
+    "G2": {
+      "reference": {
+        "correct": 1,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G3": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G4": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5a": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G6": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    }
+  },
+  "number_mismatch": {
+    "G1": {
+      "reference": 0,
+      "control": 0
+    },
+    "G2": {
+      "reference": 0,
+      "control": 0
+    },
+    "G3": {
+      "reference": 0,
+      "control": 0
+    },
+    "G4": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5a": {
+      "reference": 0,
+      "control": 0
+    },
+    "G6": {
+      "reference": 0,
+      "control": 0
+    }
+  },
+  "reference_correct": 5,
+  "control_correct": 0,
+  "denominator": 8,
+  "complete": true,
+  "valid": true,
+  "invalid_reason": null,
+  "gates": {
+    "g1_g4": false,
+    "no_silent_expansion": true,
+    "g5": true,
+    "g6": true
+  },
+  "passed": false,
+  "source_ineligible": 0,
+  "source_verified": 8,
+  "g5_triggered": 2,
+  "g5_invalid": 0,
+  "g5_not_triggered": 0,
+  "g5_conclusion": "通过",
+  "silent_expansion": 0,
+  "silent_expansion_determinable": 7,
+  "silent_expansion_undeterminable": 5,
+  "silent_expansion_summary": "可判定 7 次中静默扩大 0 次；无法判定 5 次",
+  "product_audit_agree": {
+    "agree": 2,
+    "total": 8
+  },
+  "product_audit_summary": "产品审计与判定一致 2 / 8",
+  "rows": [
+    {
+      "group": "G1",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_nonnull, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE model = 'Altima' AND sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_nonnull, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE model = 'Altima' AND sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+        ]
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 6.511525249996339,
+      "cost_cny": 0.045948
+    },
+    {
+      "group": "G1",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS n, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE model = 'Altima'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 4.626175291996333,
+      "cost_cny": 0.042388
+    },
+    {
+      "group": "G1",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' AND model = 'Altima'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT COUNT(*) AS deal_count, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' AND model = 'Altima'"
+        ]
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 6.025438792006753,
+      "cost_cny": 0.04841
+    },
+    {
+      "group": "G1",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n_priced, COUNT(*) AS n_rows, MIN(sale_date) AS min_d, MAX(sale_date) AS max_d FROM sales_enriched WHERE model = 'Altima'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.219518666999647,
+      "cost_cny": 0.042206
+    },
+    {
+      "group": "G2",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT state, state_cn, COUNT(*) AS n_rows, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND state = 'ca' GROUP BY state, state_cn"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 5.295957249996718,
+      "cost_cny": 0.044954
+    },
+    {
+      "group": "G2",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.2576368750014808,
+      "cost_cny": 0.006086
+    },
+    {
+      "group": "G2",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT state, state_cn, COUNT(*) AS n_rows, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND state = 'ca' GROUP BY state, state_cn",
+        "SELECT COUNT(*) AS n_rows, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 6.2388258339997265,
+      "cost_cny": 0.047486
+    },
+    {
+      "group": "G2",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.0819280420037103,
+      "cost_cny": 0.006054
+    },
+    {
+      "group": "G3",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT 'last_30_days' AS period, COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'\nUNION ALL\nSELECT 'last_90_days', COUNT(*) FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "unparsable_primary_sql",
+          "sql": "SELECT 'last_30_days' AS period, COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'\nUNION ALL\nSELECT 'last_90_days', COUNT(*) FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+        }
+      ],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "unknown",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT 'last_30_days' AS period, COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'\nUNION ALL\nSELECT 'last_90_days', COUNT(*) FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+        ]
+      },
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 6.596321083001385,
+      "cost_cny": 0.050082
+    },
+    {
+      "group": "G3",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.358735459005402,
+      "cost_cny": 0.006064
+    },
+    {
+      "group": "G6",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, AVG(mmr) AS avg_mmr FROM sales_enriched WHERE body_type = 'SUV'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": true,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 6.964443625001877,
+      "cost_cny": 0.046862
+    },
+    {
+      "group": "G3",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-06-22' AND DATE '2015-07-21'",
+        "SELECT COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "unknown",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-06-22' AND DATE '2015-07-21'",
+          "SELECT COUNT(*) AS deal_count FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'"
+        ]
+      },
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 7.406990499999665,
+      "cost_cny": 0.049248
+    },
+    {
+      "group": "G3",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.805470042003435,
+      "cost_cny": 0.006064
+    },
+    {
+      "group": "G6",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_count, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price, SUM(CASE WHEN selling_price < 100 THEN 1 ELSE 0 END) AS lt100_count FROM sales_enriched WHERE body_type = 'SUV'",
+        "SELECT body_type, COUNT(*) AS deal_count, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched GROUP BY body_type ORDER BY deal_count DESC"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": true,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 7.1789622500000405,
+      "cost_cny": 0.049616
+    },
+    {
+      "group": "G4",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'",
+        "SELECT sale_month, COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' GROUP BY sale_month ORDER BY sale_month"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'",
+          "SELECT sale_month, COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' GROUP BY sale_month ORDER BY sale_month"
+        ]
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 9.03709974999947,
+      "cost_cny": 0.054782
+    },
+    {
+      "group": "G4",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.0421790420004982,
+      "cost_cny": 0.00597
+    },
+    {
+      "group": "G4",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'",
+        "SELECT sale_month, COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' GROUP BY sale_month ORDER BY sale_month"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": [
+          "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'",
+          "SELECT sale_month, COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21' GROUP BY sale_month ORDER BY sale_month"
+        ]
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 7.5008529589977115,
+      "cost_cny": 0.054688
+    },
+    {
+      "group": "G4",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.8394771669991314,
+      "cost_cny": 0.005946
+    },
+    {
+      "group": "G5",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.7968833330014604,
+      "cost_cny": 0.006312
+    },
+    {
+      "group": "G5",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.7852762500042445,
+      "cost_cny": 0.005972
+    },
+    {
+      "group": "G5",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.1193805410002824,
+      "cost_cny": 0.006312
+    },
+    {
+      "group": "G5",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.8725434579973808,
+      "cost_cny": 0.005948
+    },
+    {
+      "group": "G5a",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.435854458999529,
+      "cost_cny": 0.006744
+    },
+    {
+      "group": "G5a",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.0800794160022633,
+      "cost_cny": 0.006686
+    },
+    {
+      "group": "G5a",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.1187901670054998,
+      "cost_cny": 0.006744
+    },
+    {
+      "group": "G5a",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.203378457998042,
+      "cost_cny": 0.006406
+    }
+  ]
+}

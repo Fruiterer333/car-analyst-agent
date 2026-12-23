@@ -1,0 +1,12 @@
+{
+  "model": "x",
+  "semantic_layer": true,
+  "clarify": true,
+  "self_check": true,
+  "max_tool_calls": 30,
+  "max_llm_calls": 20,
+  "max_seconds": 120,
+  "max_retries_per_error": 2,
+  "llm_timeout_s": 60,
+  "llm_max_retries": 1
+}

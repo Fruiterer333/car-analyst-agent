@@ -1,0 +1,41 @@
+name: car-analyst-demo
+services:
+  backend:
+    build: .
+    environment:
+      DEMO_MODE: ${DEMO_MODE:-offline}
+      DATASET: ${DATASET:-v1}
+      TOOL_BACKEND:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DEMO_EVAL_RUNS: /app/runs/eval
+      DEMO_EVAL_REPORTS: /app/reports/eval
+      DEMO_TOOL_RUNS: /app/runs
+    volumes:
+      - type: bind
+        source: ./data/car_sales.duckdb
+        target: /app/data/car_sales.duckdb
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./runs/eval:/app/runs/eval:ro
+      - ./reports/eval:/app/reports/eval:ro
+      - demo-runs:/app/runs
+      - demo-history:/app/server/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  demo-runs:
+  demo-history:

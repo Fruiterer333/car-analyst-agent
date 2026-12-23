@@ -1,0 +1,7 @@
+seller_type,onsite,mobile,third_party
+rental,0.70,0.20,0.10
+finance,0.70,0.15,0.15
+dealer,0.25,0.60,0.15
+fleet,0.60,0.25,0.15
+manufacturer,0.75,0.15,0.10
+other,0.40,0.35,0.25

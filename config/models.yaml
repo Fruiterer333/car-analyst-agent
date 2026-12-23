@@ -1,0 +1,68 @@
+# 模型注册表（契约 5.1 节）。不含密钥：密钥只从 api_key_env 指定的环境变量读取。
+# 所有取值均于 2026-11-04 查阅官方文档填写，来源见各项注释。
+# price_currency 与 extra_body 是在契约字段之外增加的两项：前者标明价格币种（两家币种不同），
+# 后者是随每次请求发送的厂商专有参数，这里用于关闭思考模式。
+models:
+  deepseek:
+    # 来源：https://api-docs.deepseek.com/ （base_url）
+    #       https://api-docs.deepseek.com/quick_start/pricing （模型名与价格）
+    base_url: https://api.deepseek.com
+    model_id: deepseek-flash            # 价格页列出的通用模型（当前由 DeepSeek-V4.1-Flash-1017 提供）
+    api_key_env: DEEPSEEK_API_KEY
+    # 2026-11-28：https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+    # 人民币峰时保守价；空闲半价。仅影响新计算，历史报告USD换算口径不改写。
+    price_currency: CNY
+    price_per_1m_input_tokens: 2
+    price_per_1m_output_tokens: 8
+    price_per_1m_cache_hit_input_tokens: 0.04
+    # 来源：https://api-docs.deepseek.com/guides/thinking_mode/
+    # 思考模式默认开启，且要求多轮工具调用时回传 reasoning_content；agent 使用非思考的通用对话模式。
+    extra_body:
+      thinking:
+        type: disabled
+  qwen:
+    # 来源：https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions
+    # 文档说明华北2（北京）旧域名 dashscope.aliyuncs.com「仍可正常使用」；本账号的密钥在北京地域通过鉴权。
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model_id: qwen-plus                 # plus 档位稳定版
+    api_key_env: DASHSCOPE_API_KEY
+    # 来源：https://help.aliyun.com/zh/model-studio/qwen-plus （华北2（北京），0 < 输入 ≤ 128K 档）
+    # 输出按非思考模式计；思考模式输出为 8 元。输入超过 128K 时价格更高（本项目单次请求远低于 128K）。
+    price_currency: CNY
+    price_per_1m_input_tokens: 0.8
+    price_per_1m_output_tokens: 2
+    # 2026-11-04 核验：https://help.aliyun.com/zh/model-studio/context-cache
+    # 北京 qwen-plus 隐式缓存按普通输入价 20%：0.8 * 20% = 0.16 CNY / 百万 Token。
+    price_per_1m_cache_hit_input_tokens: 0.16
+    # 来源：https://help.aliyun.com/zh/model-studio/deep-thinking
+    # qwen-plus 默认不开启思考模式，这里显式关闭，保证行为确定。
+    extra_body:
+      enable_thinking: false
+  qwen4:
+    # JUDGE-01：评测 Judge，关闭思考；不修改Agent提示词。
+    # 官方参数：https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions
+    # reasoning_effort=none 关闭思考；经现有 extra_body 透传至请求顶层。
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model_id: qwen4-max
+    api_key_env: DASHSCOPE_API_KEY
+    # 2026-11-28核验官方快照：https://help.aliyun.com/zh/model-studio/model-pricing
+    # 北京，输入≤1M；不扣除优惠/免费额度；缓存未确认折扣，保守按普通输入价计。
+    price_currency: CNY
+    price_per_1m_input_tokens: 10
+    price_per_1m_output_tokens: 30
+    price_per_1m_cache_hit_input_tokens: null
+    extra_body:
+      reasoning_effort: none
+  deepseek-v4-pro:
+    # 2026-11-28：https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+    # 人民币峰时保守价（空闲半价），当前模型版本DeepSeek-V4-Pro-0813。
+    base_url: https://api.deepseek.com
+    model_id: deepseek-v4-pro
+    api_key_env: DEEPSEEK_API_KEY
+    price_currency: CNY
+    price_per_1m_input_tokens: 9
+    price_per_1m_output_tokens: 27
+    price_per_1m_cache_hit_input_tokens: 0.30
+    extra_body:
+      thinking:
+        type: disabled

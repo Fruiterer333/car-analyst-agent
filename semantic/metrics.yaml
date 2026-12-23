@@ -1,0 +1,224 @@
+metrics:
+- name: deal_count
+  label: 成交量
+  synonyms:
+  - 卖了几辆
+  - 成交多少台
+  sql: COUNT(*)
+  unit: count
+  default_time_range: all
+  requires_group_by: false
+  notes: 统计成交记录行数；同一 VIN 多次成交按多笔计；不因任何字段缺失而排除。
+- name: avg_deal_price
+  label: 平均成交价
+  synonyms:
+  - 均价
+  - 一般卖多少钱
+  sql: AVG(selling_price)
+  unit: USD
+  default_time_range: all
+  requires_group_by: false
+  notes: selling_price 的算术平均，单位美元；极低成交价保留不剔除；成交价缺失的行不参与。
+- name: median_deal_price
+  label: 成交价中位数
+  synonyms:
+  - 成交中位价
+  sql: MEDIAN(selling_price)
+  unit: USD
+  default_time_range: all
+  requires_group_by: false
+  notes: selling_price 的中位数，单位美元，行数为偶数时取中间两个值的平均；受极端价格影响小，不能与平均成交价混用。
+- name: avg_mmr
+  label: 平均市场估值
+  synonyms:
+  - 平均估值
+  sql: AVG(mmr)
+  unit: USD
+  default_time_range: all
+  requires_group_by: false
+  notes: mmr（市场估值）的算术平均，单位美元；是行情估值而不是成交价；mmr 缺失的行不参与。
+- name: avg_odometer
+  label: 平均里程
+  synonyms:
+  - 平均行驶英里数
+  sql: AVG(odometer)
+  unit: miles
+  default_time_range: all
+  requires_group_by: false
+  notes: odometer 的算术平均，单位英里；排除里程缺失和 999999 哨兵值（≤0 的里程也已在构建时记为缺失）。
+- name: avg_condition
+  label: 平均车况评分
+  synonyms:
+  - 平均车况分
+  sql: AVG(condition)
+  unit: score
+  default_time_range: all
+  requires_group_by: false
+  notes: condition 为统一后的 10–50 分制（原始 1–5 分已乘以 10）；车况缺失的行不参与。
+- name: avg_car_age
+  label: 平均车龄
+  synonyms:
+  - 平均车龄年数
+  sql: AVG(car_age)
+  unit: years
+  default_time_range: all
+  requires_group_by: false
+  notes: car_age = max(0, 成交年份 − 年款)，单位年；年款晚于成交年份的记为 0。
+- name: premium_rate
+  label: 平均溢价率
+  synonyms:
+  - 平均高于估值幅度
+  sql: AVG(premium_ratio) - 1
+  unit: ratio
+  default_time_range: all
+  requires_group_by: false
+  notes: 0.02 表示平均比市场估值高 2%；先逐笔计算 selling_price / mmr 再取平均，最后减 1；mmr 缺失或为 0 的行不参与。
+- name: premium_share
+  label: 溢价成交占比
+  synonyms:
+  - 溢价卖出的比例
+  - 卖得比 MMR 高的占比
+  sql: AVG(CASE WHEN premium_ratio IS NULL THEN NULL WHEN premium_ratio > 1 THEN 1.0
+    ELSE 0.0 END)
+  unit: ratio
+  default_time_range: all
+  requires_group_by: false
+  notes: 成交价高于 mmr 的行数 / mmr 有效（非空且大于 0）的行数；成交价恰好等于估值的不算溢价。
+- name: discount_share
+  label: 低于估值成交占比
+  synonyms:
+  - 折价成交比例
+  sql: AVG(CASE WHEN premium_ratio IS NULL THEN NULL WHEN premium_ratio < 1 THEN 1.0
+    ELSE 0.0 END)
+  unit: ratio
+  default_time_range: all
+  requires_group_by: false
+  notes: 成交价低于 mmr 的行数 / mmr 有效（非空且大于 0）的行数；成交价恰好等于估值的不算折价。
+- name: share_of_deals
+  label: 成交占比
+  synonyms:
+  - 成交份额
+  sql: COUNT(*) * 1.0 / SUM(COUNT(*)) OVER ()
+  unit: ratio
+  default_time_range: all
+  requires_group_by: true
+  notes: 每组成交量 / 所有组成交量之和，必须配合 GROUP BY；按时间比较占比时，OVER 中要 PARTITION BY 时间字段（如 sale_month），否则分母是全部时间的总量。按某个维度分组计算占比时，先排除该维度为空的行（用 WHERE 过滤），与占比分母规则一致。
+dimensions:
+- name: make
+  label: 品牌
+  synonyms:
+  - 品牌
+  - 牌子
+  - 厂牌
+  column: make
+  notes: 规范品牌名，如 Toyota；中文名在 make_cn（如 丰田）。
+- name: model
+  label: 车型
+  synonyms:
+  - 车型
+  - 车款
+  - 型号
+  column: model
+  notes: 规范写法，如 Camry；没有中文字段，中文车型名（如 凯美瑞）由模型自行对应。
+- name: body_type
+  label: 车身类型
+  synonyms:
+  - 车身类型
+  - 车型类别
+  - 车身
+  column: body_type
+  notes: 九大类 Sedan、SUV、Pickup、Minivan、Van、Coupe、Convertible、Hatchback、Wagon；中文名在 body_type_cn；无法归类的为 NULL。
+- name: transmission
+  label: 变速箱
+  synonyms:
+  - 变速箱
+  - 变速器
+  - 手动还是自动
+  column: transmission
+  notes: 取值 automatic（自动挡）、manual（手动挡）或 NULL。
+- name: state
+  label: 州
+  synonyms:
+  - 州
+  - 地区
+  column: state
+  notes: 小写州/省代码，如 fl；中文名在 state_cn（如 佛罗里达）。
+- name: region
+  label: 大区
+  synonyms:
+  - 大区
+  - 区域
+  column: region
+  notes: northeast、midwest、south、west（美国人口普查局四大区）、territory（美国属地）、canada；中文名在 region_cn。
+- name: make_tier
+  label: 品牌档次
+  synonyms:
+  - 品牌档次
+  - 品牌级别
+  - 豪华还是主流
+  column: make_tier
+  notes: luxury（豪华）、mainstream（主流）、other（非乘用车品牌）。
+- name: origin
+  label: 产地系别
+  synonyms:
+  - 产地系别
+  - 品牌国别
+  - 哪国车
+  column: origin
+  notes: 品牌所属国家，us、japan、korea、germany、uk、sweden、italy、other；「日系」「德系」对应 japan、germany。
+- name: seller_type
+  label: 卖方类型
+  synonyms:
+  - 卖方类型
+  - 卖家类型
+  - 卖家
+  column: seller_type
+  notes: finance（金融）、manufacturer（厂商）、rental（租车）、fleet（车队）、dealer（车商）、other。
+- name: car_age
+  label: 车龄
+  synonyms:
+  - 车龄
+  - 开了几年
+  - 用了几年
+  column: car_age
+  notes: max(0, 成交年份 − 年款)，整数年。
+- name: car_age_bucket
+  label: 车龄段
+  synonyms:
+  - 车龄段
+  - 车龄区间
+  - 车龄分组
+  column: car_age_bucket
+  notes: 0-3、4-6、7-10、11+ 四段，边界包含在前一段。
+- name: sale_month
+  label: 成交月份
+  synonyms:
+  - 成交月份
+  - 按月
+  - 每月
+  column: sale_month
+  notes: 成交日期所在月的第一天（DATE），如 2015-02-01。
+- name: sale_quarter
+  label: 成交季度
+  synonyms:
+  - 成交季度
+  - 按季度
+  - 每季度
+  column: sale_quarter
+  notes: 字符串，如 2015Q1。
+time_ranges:
+- name: all
+  label: 全部数据
+  definition: '[data_min_date, T]'
+- name: last_30_days
+  label: 最近 30 天
+  definition: '[T-29天, T]'
+- name: last_90_days
+  label: 最近 90 天
+  definition: '[T-89天, T]'
+- name: last_quarter
+  label: 上个季度
+  definition: 季度结束日 <= T 的最近完整自然季度
+- name: quarter_to_date
+  label: 本季度至今
+  definition: '[T 所在季度第一天, T]'

@@ -1,0 +1,6 @@
+full: {semantic_layer: true, clarify: true, self_check: true}
+full_tools30: {semantic_layer: true, clarify: true, self_check: true, max_tool_calls: 30}
+no_semantic: {semantic_layer: false, clarify: true, self_check: true}
+no_clarify: {semantic_layer: true, clarify: false, self_check: true}
+no_self_check: {semantic_layer: true, clarify: true, self_check: false}
+all_off: {semantic_layer: false, clarify: false, self_check: false}

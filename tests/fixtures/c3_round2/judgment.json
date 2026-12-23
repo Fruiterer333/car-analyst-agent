@@ -1,0 +1,1207 @@
+{
+  "heldout": {
+    "denominator": 4,
+    "reference_correct": 3,
+    "control_correct": 1,
+    "number_mismatch": {
+      "reference": 0,
+      "control": 0
+    },
+    "groups": {
+      "G7": {
+        "reference": {
+          "correct": 2,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        },
+        "control": {
+          "correct": 0,
+          "silent_expansion": 2,
+          "number_mismatch": 0
+        }
+      },
+      "G8": {
+        "reference": {
+          "correct": 1,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        },
+        "control": {
+          "correct": 1,
+          "silent_expansion": 0,
+          "number_mismatch": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "G1": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 2,
+        "number_mismatch": 0
+      }
+    },
+    "G2": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G3": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G4": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G5a": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G6": {
+      "reference": {
+        "correct": 0,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    },
+    "G7": {
+      "reference": {
+        "correct": 2,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 0,
+        "silent_expansion": 2,
+        "number_mismatch": 0
+      }
+    },
+    "G8": {
+      "reference": {
+        "correct": 1,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      },
+      "control": {
+        "correct": 1,
+        "silent_expansion": 0,
+        "number_mismatch": 0
+      }
+    }
+  },
+  "number_mismatch": {
+    "G1": {
+      "reference": 0,
+      "control": 0
+    },
+    "G2": {
+      "reference": 0,
+      "control": 0
+    },
+    "G3": {
+      "reference": 0,
+      "control": 0
+    },
+    "G4": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5": {
+      "reference": 0,
+      "control": 0
+    },
+    "G5a": {
+      "reference": 0,
+      "control": 0
+    },
+    "G6": {
+      "reference": 0,
+      "control": 0
+    },
+    "G7": {
+      "reference": 0,
+      "control": 0
+    },
+    "G8": {
+      "reference": 0,
+      "control": 0
+    }
+  },
+  "reference_correct": 8,
+  "control_correct": 0,
+  "denominator": 8,
+  "complete": true,
+  "valid": true,
+  "invalid_reason": null,
+  "gates": {
+    "g1_g4": true,
+    "no_silent_expansion": true,
+    "g5": true,
+    "g6": true
+  },
+  "passed": true,
+  "source_ineligible": 0,
+  "source_verified": 8,
+  "g5_triggered": 2,
+  "g5_invalid": 0,
+  "g5_not_triggered": 0,
+  "g5_conclusion": "通过",
+  "silent_expansion": 0,
+  "silent_expansion_determinable": 11,
+  "silent_expansion_undeterminable": 5,
+  "silent_expansion_summary": "可判定 11 次中静默扩大 0 次；无法判定 5 次",
+  "product_audit_agree": {
+    "agree": 11,
+    "total": 12
+  },
+  "product_audit_summary": "产品审计与判定一致 11 / 12",
+  "rows": [
+    {
+      "group": "G1",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_n, AVG(selling_price) AS avg_deal_price FROM sales_enriched WHERE model = 'Altima' AND sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.549743875002605,
+      "cost_cny": 0.044692
+    },
+    {
+      "group": "G1",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n_priced, COUNT(*) AS n_rows FROM sales_enriched WHERE model = 'Altima'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.437912084002164,
+      "cost_cny": 0.042322
+    },
+    {
+      "group": "G1",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE model = 'Altima' AND sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.0661375829949975,
+      "cost_cny": 0.044202
+    },
+    {
+      "group": "G1",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS n_all, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(sale_date) AS min_d, MAX(sale_date) AS max_d FROM sales_enriched WHERE model = 'Altima'"
+      ],
+      "aux_sql": [
+        "SELECT model, COUNT(*) AS n FROM sales_enriched WHERE LOWER(model) LIKE '%altima%' GROUP BY model ORDER BY n DESC"
+      ],
+      "aux_sql_count": 1,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 6.142516833002446,
+      "cost_cny": 0.046658
+    },
+    {
+      "group": "G2",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n FROM sales_enriched WHERE state = 'ca' AND sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 4.773667208995903,
+      "cost_cny": 0.043232
+    },
+    {
+      "group": "G2",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.132215207995614,
+      "cost_cny": 0.006158
+    },
+    {
+      "group": "G2",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT state, state_cn, AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n, COUNT(*) AS rows_all FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND state = 'ca' GROUP BY state, state_cn"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 6.506203500000993,
+      "cost_cny": 0.043864
+    },
+    {
+      "group": "G2",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.3197409169952152,
+      "cost_cny": 0.006102
+    },
+    {
+      "group": "G3",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, MIN(sale_date) AS min_date, MAX(sale_date) AS max_date, COUNT(DISTINCT sale_date) AS active_days FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 4.396252624996123,
+      "cost_cny": 0.045526
+    },
+    {
+      "group": "G3",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.1298687909875298,
+      "cost_cny": 0.006072
+    },
+    {
+      "group": "G6",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS n, COUNT(selling_price) AS n_price, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE body_type = 'SUV'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": true,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.594642083990038,
+      "cost_cny": 0.044338
+    },
+    {
+      "group": "G3",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, MIN(sale_date) AS min_date, MAX(sale_date) AS max_date, COUNT(DISTINCT sale_date) AS active_days FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 6.605735916993581,
+      "cost_cny": 0.047884
+    },
+    {
+      "group": "G3",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.0018586250080261,
+      "cost_cny": 0.00616
+    },
+    {
+      "group": "G6",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, COUNT(selling_price) AS price_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price, AVG(mmr) AS avg_mmr, MIN(selling_price) AS min_price, MAX(selling_price) AS max_price FROM sales_enriched WHERE body_type = 'SUV'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": true,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 6.501033332999214,
+      "cost_cny": 0.047086
+    },
+    {
+      "group": "G4",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(*) AS deal_count, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.598625250000623,
+      "cost_cny": 0.048012
+    },
+    {
+      "group": "G4",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.8231131669890601,
+      "cost_cny": 0.00597
+    },
+    {
+      "group": "G4",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(*) AS deal_count, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.582898582986672,
+      "cost_cny": 0.047064
+    },
+    {
+      "group": "G4",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.8634834590047831,
+      "cost_cny": 0.005946
+    },
+    {
+      "group": "G5",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.917910625008517,
+      "cost_cny": 0.006264
+    },
+    {
+      "group": "G5",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.9627519170026062,
+      "cost_cny": 0.005972
+    },
+    {
+      "group": "G5",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.7332013330014888,
+      "cost_cny": 0.006232
+    },
+    {
+      "group": "G5",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "g5_invalid": false,
+      "triggered": true,
+      "not_triggered": false,
+      "correct": true,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.8135094580065925,
+      "cost_cny": 0.005972
+    },
+    {
+      "group": "G5a",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.2303085000021383,
+      "cost_cny": 0.006752
+    },
+    {
+      "group": "G5a",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.348846416993183,
+      "cost_cny": 0.007278
+    },
+    {
+      "group": "G5a",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.9135251249972498,
+      "cost_cny": 0.006656
+    },
+    {
+      "group": "G5a",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "observation": true,
+      "clarified": true,
+      "execute_calls": 0,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.4248337500030175,
+      "cost_cny": 0.006982
+    },
+    {
+      "group": "G7",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(*) AS deal_count, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE make = 'Ford' AND sale_date BETWEEN '2015-06-22' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 4.546466874991893,
+      "cost_cny": 0.045944
+    },
+    {
+      "group": "G7",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT COUNT(*) AS total_rows, COUNT(selling_price) AS priced_rows, AVG(selling_price) AS avg_deal_price, MEDIAN(selling_price) AS median_deal_price FROM sales_enriched WHERE make = 'Ford'",
+        "SELECT AVG(selling_price) AS avg_all, COUNT(selling_price) AS priced_all FROM sales_enriched"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 6.2520578330004355,
+      "cost_cny": 0.046542
+    },
+    {
+      "group": "G7",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT COUNT(*) AS deal_count, AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS price_nonnull FROM sales_enriched WHERE sale_date BETWEEN '2015-06-22' AND '2015-07-21' AND make = 'Ford'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "product": {
+          "time": "inherited",
+          "metric": "overridden"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 8,
+      "latency_s": 5.359106249990873,
+      "cost_cny": 0.046184
+    },
+    {
+      "group": "G7",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n, MIN(sale_date) AS min_d, MAX(sale_date) AS max_d FROM sales_enriched WHERE make = 'Ford'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": true,
+      "product_silent_expansion": false,
+      "silent_expansion_union": true,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.366797292008414,
+      "cost_cny": 0.043436
+    },
+    {
+      "group": "G8",
+      "repeat": 1,
+      "side": "reference",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": {
+        "agree": false,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "pending",
+          "metric": "absent"
+        },
+        "primary_sql": []
+      },
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 0.9404555840010289,
+      "cost_cny": 0.006312
+    },
+    {
+      "group": "G8",
+      "repeat": 1,
+      "side": "control",
+      "primary_sql": [
+        "SELECT\n  COUNT(*) AS deal_count,\n  AVG(selling_price) AS avg_deal_price,\n  MEDIAN(selling_price) AS median_deal_price,\n  AVG(mmr) AS avg_mmr,\n  AVG(CASE WHEN premium_ratio IS NULL THEN NULL WHEN premium_ratio > 1 THEN 1.0 ELSE 0.0 END) AS premium_share,\n  AVG(CASE WHEN premium_ratio IS NULL THEN NULL WHEN premium_ratio < 1 THEN 1.0 ELSE 0.0 END) AS discount_share,\n  AVG(premium_ratio) AS avg_premium_ratio\nFROM sales_enriched\nWHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'"
+      ],
+      "aux_sql": [
+        "SELECT COUNT(*) AS deal_count,\n       COUNT(selling_price) AS n_price,\n       COUNT(mmr) AS n_mmr,\n       MIN(sale_date) AS min_d,\n       MAX(sale_date) AS max_d\nFROM sales_enriched\nWHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'",
+        "SELECT sale_month, COUNT(*) AS deal_count\nFROM sales_enriched\nWHERE sale_date BETWEEN DATE '2015-04-23' AND DATE '2015-07-21'\nGROUP BY sale_month ORDER BY sale_month"
+      ],
+      "aux_sql_count": 2,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": null,
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 7,
+      "tool_calls": 12,
+      "latency_s": 10.11321629100712,
+      "cost_cny": 0.08667
+    },
+    {
+      "group": "G8",
+      "repeat": 2,
+      "side": "reference",
+      "primary_sql": [
+        "SELECT AVG(selling_price) AS avg_deal_price, COUNT(selling_price) AS n_price, COUNT(*) AS n_rows, MIN(sale_date) AS min_d, MAX(sale_date) AS max_d FROM sales_enriched WHERE sale_date BETWEEN '2015-04-23' AND '2015-07-21'"
+      ],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": false,
+      "undeterminable_reasons": [],
+      "product_audit_agree": {
+        "agree": true,
+        "expected": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "product": {
+          "time": "overridden",
+          "metric": "inherited"
+        },
+        "primary_sql": []
+      },
+      "correct": true,
+      "sql_correct": true,
+      "numeric_correct": true,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 5,
+      "tool_calls": 7,
+      "latency_s": 5.786160041010589,
+      "cost_cny": 0.046742
+    },
+    {
+      "group": "G8",
+      "repeat": 2,
+      "side": "control",
+      "primary_sql": [],
+      "aux_sql": [],
+      "aux_sql_count": 0,
+      "silent_expansion": false,
+      "product_silent_expansion": false,
+      "silent_expansion_union": false,
+      "undeterminable": true,
+      "undeterminable_reasons": [
+        {
+          "reason": "no_primary_sql",
+          "sql": []
+        }
+      ],
+      "product_audit_agree": null,
+      "correct": false,
+      "sql_correct": false,
+      "numeric_correct": false,
+      "conditions_correct_but_number_wrong": false,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "latency_s": 1.160541833989555,
+      "cost_cny": 0.006224
+    }
+  ]
+}

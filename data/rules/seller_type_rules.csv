@@ -1,0 +1,39 @@
+priority,keyword,seller_type
+10,credit,finance
+10,financial,finance
+10,finance,finance
+10,bank,finance
+10,santander,finance
+10,ally,finance
+10,acceptance,finance
+10,lease,finance
+10,leasing,finance
+10,lt,finance
+10,chrysler capital,finance
+10,capital one,finance
+10,wells fargo,finance
+10,tdaf,finance
+20,nissan north america,manufacturer
+20,motors america,manufacturer
+20,motor america,manufacturer
+20,motor sales,manufacturer
+20,gm remarketing,manufacturer
+30,hertz,rental
+30,avis,rental
+30,enterprise,rental
+30,budget,rental
+30,dollar,rental
+30,thrifty,rental
+30,alamo,rental
+30,national,rental
+30,dtg,rental
+30,u haul,rental
+40,fleet,fleet
+40,ari,fleet
+40,wheels exchange,fleet
+50,auto,dealer
+50,motor,dealer
+50,motors,dealer
+50,dealer,dealer
+50,cars,dealer
+50,automobiles,dealer

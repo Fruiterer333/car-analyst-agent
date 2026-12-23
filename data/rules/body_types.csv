@@ -1,0 +1,47 @@
+body_raw,body_type
+sedan,Sedan
+g sedan,Sedan
+suv,SUV
+access cab,Pickup
+cab plus,Pickup
+cab plus 4,Pickup
+club cab,Pickup
+crew cab,Pickup
+crewmax cab,Pickup
+double cab,Pickup
+extended cab,Pickup
+king cab,Pickup
+mega cab,Pickup
+quad cab,Pickup
+regular cab,Pickup
+regular-cab,Pickup
+supercab,Pickup
+supercrew,Pickup
+xtracab,Pickup
+minivan,Minivan
+van,Van
+e-series van,Van
+transit van,Van
+promaster cargo van,Van
+ram van,Van
+coupe,Coupe
+cts coupe,Coupe
+cts-v coupe,Coupe
+elantra coupe,Coupe
+g coupe,Coupe
+g37 coupe,Coupe
+genesis coupe,Coupe
+koup,Coupe
+q60 coupe,Coupe
+convertible,Convertible
+beetle convertible,Convertible
+g convertible,Convertible
+g37 convertible,Convertible
+granturismo convertible,Convertible
+q60 convertible,Convertible
+hatchback,Hatchback
+wagon,Wagon
+cts wagon,Wagon
+cts-v wagon,Wagon
+tsx sport wagon,Wagon
+navitgation,

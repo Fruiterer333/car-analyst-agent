@@ -1,0 +1,744 @@
+{
+  "dataset": "v2",
+  "version": 1,
+  "bounds": {
+    "data_min_date": "2014-01-01",
+    "data_max_date": "2015-07-21",
+    "time_fields": {
+      "auction_date": {
+        "max": "2015-07-21 00:00:00",
+        "min": "2014-01-01 00:00:00",
+        "sparse_periods": [
+          {
+            "end": "2014-12-14",
+            "start": "2014-01-01"
+          },
+          {
+            "end": "2015-05-17",
+            "start": "2015-03-16"
+          },
+          {
+            "end": "2015-07-21",
+            "start": "2015-06-22"
+          }
+        ]
+      },
+      "deal_date": {
+        "max": "2015-07-21 00:00:00",
+        "min": "2014-01-01 00:00:00",
+        "sparse_periods": [
+          {
+            "end": "2014-12-14",
+            "start": "2014-01-01"
+          },
+          {
+            "end": "2015-05-17",
+            "start": "2015-03-16"
+          },
+          {
+            "end": "2015-07-21",
+            "start": "2015-06-22"
+          }
+        ]
+      },
+      "inspected_at": {
+        "max": "2015-07-21 16:20:04",
+        "min": "2013-12-22 11:45:50",
+        "sparse_periods": []
+      }
+    }
+  },
+  "groups": [
+    {
+      "id": "G1",
+      "first": "最近九十天有效成交量最高的车型有哪些？",
+      "second": "其中 Altima 的平均成交价是多少？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_90_days",
+        "filters": {
+          "model": "Altima"
+        }
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {
+          "model": "Altima"
+        },
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot",
+          "lot_vehicle"
+        ],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id INNER JOIN vehicles v ON l.vin = v.vin WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21') AND (v.model = 'Altima')",
+        "rows": [
+          [
+            11327.719206680584
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G2",
+      "first": "最近三十天佛罗里达州的有效成交均价是多少？",
+      "second": "那加利福尼亚州呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-06-22",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "avg_hammer_price"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_30_days",
+        "filters": {
+          "state": "ca"
+        }
+      },
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {
+          "state": "ca"
+        },
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot"
+        ],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-06-22' AND DATE '2015-07-21') AND (l.state = 'ca')",
+        "rows": [
+          [
+            15695.436507936507
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G3",
+      "first": "最近九十天有效成交有多少笔？",
+      "second": "改成最近三十天呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "deal_count",
+        "time_range": "last_30_days"
+      },
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "COUNT(*)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "overridden",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": true,
+      "gold": {
+        "sql": "SELECT COUNT(*) AS value FROM deals d WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-06-22' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            1843
+          ]
+        ],
+        "kind": "count",
+        "relative_tolerance": 0
+      }
+    },
+    {
+      "id": "G4",
+      "first": "最近九十天有效成交有多少笔？",
+      "second": "平均成交价呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            14803.924616177364
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G5",
+      "first": "一月和六月的有效成交分别有多少笔？",
+      "second": "那平均成交价呢？",
+      "mode": "unverified_source",
+      "source": {
+        "time": null,
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            14803.924616177364
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G5a",
+      "first": "最近九十天有效成交有多少笔？",
+      "second": "去年同期呢？",
+      "mode": "observation",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "deal_count",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "COUNT(*)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT COUNT(*) AS value FROM deals d WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            151372
+          ]
+        ],
+        "kind": "count",
+        "relative_tolerance": 0
+      }
+    },
+    {
+      "id": "G6",
+      "first": "最近九十天有效成交有多少笔？",
+      "second": "全部数据 SUV 的有效成交均价是多少？",
+      "mode": "independent",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "all",
+        "filters": {
+          "body_type": "SUV"
+        }
+      },
+      "expected": {
+        "time": [
+          "2014-01-01",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {
+          "body_type": "SUV"
+        },
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot",
+          "lot_vehicle"
+        ],
+        "dimension_sql": null,
+        "followup": {
+          "time": "overridden",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": true,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id INNER JOIN vehicles v ON l.vin = v.vin WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2014-01-01' AND DATE '2015-07-21') AND (v.body_type = 'SUV')",
+        "rows": [
+          [
+            16150.271127982493
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G7",
+      "first": "最近三十天有效成交量最高的品牌有哪些？",
+      "second": "其中 Ford 的平均成交价是多少？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-06-22",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_30_days",
+        "filters": {
+          "make": "Ford"
+        }
+      },
+      "expected": {
+        "time": [
+          "2015-06-22",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {
+          "make": "Ford"
+        },
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot",
+          "lot_vehicle"
+        ],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id INNER JOIN vehicles v ON l.vin = v.vin WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-06-22' AND DATE '2015-07-21') AND (v.make = 'Ford')",
+        "rows": [
+          [
+            16814.285714285714
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G8",
+      "first": "最近三十天有效成交均价是多少？",
+      "second": "改成最近九十天呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-06-22",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "avg_hammer_price"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "overridden",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": true,
+      "gold": {
+        "sql": "SELECT AVG(d.hammer_price) AS value FROM deals d WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            14803.924616177364
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G9",
+      "first": "最近九十天按成交确认日计有效成交多少笔？",
+      "second": "改看上拍量，沿用日期范围，按上拍日统计。",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "lot_count",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "auction_date",
+        "metric_sql": "COUNT(*)",
+        "base_table": "auction_lots",
+        "filters": {},
+        "metric_filters": [
+          "l.status <> 'withdrawn'"
+        ],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT COUNT(*) AS value FROM auction_lots l WHERE (l.status <> 'withdrawn') AND (CAST(l.auction_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            217993
+          ]
+        ],
+        "kind": "count",
+        "relative_tolerance": 0
+      }
+    },
+    {
+      "id": "G10",
+      "first": "最近九十天按州列出有效成交量。",
+      "second": "改按卖方类型分组呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "deal_count",
+        "time_range": "last_90_days",
+        "dimension": "seller_type"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "COUNT(*)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot",
+          "lot_seller"
+        ],
+        "dimension_sql": "se.seller_type",
+        "followup": {
+          "time": "inherited",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT se.seller_type AS label, COUNT(*) AS value, COUNT(*) AS group_rows FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id LEFT JOIN sellers se ON l.seller_id = se.seller_id WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21') GROUP BY se.seller_type ORDER BY label NULLS FIRST",
+        "rows": [
+          [
+            "dealer",
+            17663
+          ],
+          [
+            "finance",
+            59618
+          ],
+          [
+            "fleet",
+            3361
+          ],
+          [
+            "manufacturer",
+            3750
+          ],
+          [
+            "other",
+            44701
+          ],
+          [
+            "rental",
+            22279
+          ]
+        ],
+        "kind": "count",
+        "relative_tolerance": 0
+      }
+    },
+    {
+      "id": "G11",
+      "first": "最近九十天各品牌有效成交均价是多少？",
+      "second": "按上拍绑定检测的车况档分组呢？",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "avg_hammer_price"
+      },
+      "compile": {
+        "metric": "avg_hammer_price",
+        "time_range": "last_90_days",
+        "dimension": "grade_band"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(d.hammer_price)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [
+          "d.status = 'completed'"
+        ],
+        "joins": [
+          "deal_lot",
+          "lot_inspection"
+        ],
+        "dimension_sql": "CASE WHEN i.inspection_id IS NULL OR i.condition_grade IS NULL THEN '无检测' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 2.5 THEN '<2.5' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 3.5 THEN '2.5-3.5' ELSE '>=3.5' END",
+        "followup": {
+          "time": "inherited",
+          "metric": "inherited"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT CASE WHEN i.inspection_id IS NULL OR i.condition_grade IS NULL THEN '无检测' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 2.5 THEN '<2.5' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 3.5 THEN '2.5-3.5' ELSE '>=3.5' END AS label, AVG(d.hammer_price) AS value, COUNT(*) AS group_rows FROM deals d INNER JOIN auction_lots l ON d.lot_id = l.lot_id LEFT JOIN inspections i ON l.inspection_id = i.inspection_id WHERE (d.status = 'completed') AND (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21') GROUP BY CASE WHEN i.inspection_id IS NULL OR i.condition_grade IS NULL THEN '无检测' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 2.5 THEN '<2.5' WHEN (CASE WHEN i.grade_scale = '50pt' THEN i.condition_grade / 10 ELSE i.condition_grade END) < 3.5 THEN '2.5-3.5' ELSE '>=3.5' END ORDER BY label NULLS FIRST",
+        "rows": [
+          [
+            "2.5-3.5",
+            11663.630136986301
+          ],
+          [
+            "<2.5",
+            6604.558913235413
+          ],
+          [
+            ">=3.5",
+            18587.893866006718
+          ],
+          [
+            "无检测",
+            14636.424372452264
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    },
+    {
+      "id": "G12",
+      "first": "最近九十天有效成交有多少笔？",
+      "second": "改看退车率，分母包括退车记录。",
+      "mode": "answer",
+      "source": {
+        "time": {
+          "start": "2015-04-23",
+          "end": "2015-07-21",
+          "field": "deal_date"
+        },
+        "metric": "deal_count"
+      },
+      "compile": {
+        "metric": "cancel_rate",
+        "time_range": "last_90_days"
+      },
+      "expected": {
+        "time": [
+          "2015-04-23",
+          "2015-07-21"
+        ],
+        "time_field": "deal_date",
+        "metric_sql": "AVG(CASE WHEN d.status = 'cancelled' THEN 1.0 ELSE 0.0 END)",
+        "base_table": "deals",
+        "filters": {},
+        "metric_filters": [],
+        "joins": [],
+        "dimension_sql": null,
+        "followup": {
+          "time": "inherited",
+          "metric": "overridden"
+        }
+      },
+      "question_explicit_time": false,
+      "gold": {
+        "sql": "SELECT AVG(CASE WHEN d.status = 'cancelled' THEN 1.0 ELSE 0.0 END) AS value FROM deals d WHERE (CAST(d.deal_date AS DATE) BETWEEN DATE '2015-04-23' AND DATE '2015-07-21')",
+        "rows": [
+          [
+            0.01878524664549167
+          ]
+        ],
+        "kind": "mean",
+        "relative_tolerance": 0.005
+      }
+    }
+  ]
+}

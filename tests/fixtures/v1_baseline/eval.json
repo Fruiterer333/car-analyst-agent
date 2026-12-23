@@ -1,0 +1,228 @@
+{
+  "normalization": {
+    "paths": "将本次临时目录的绝对路径替换为 <temporary>，仓库根目录替换为 <repository>。",
+    "mcp_result_refs": "子进程生成的 r_ 加八位十六进制引用按首次出现顺序映射为 r_ 加顺序编号；在整个输出中一致替换。",
+    "mcp_elapsed": "仅将子进程返回中的 elapsed_s 数值替换为 0.0；主进程计时由 monkeypatch 固定。",
+    "sqlite_timestamps": "仅将 created_at、finished_at 的非空时间替换为 <sqlite-time>；原生数据库时间无法用 Python monkeypatch 固定。"
+  },
+  "output": {
+    "manifest": {
+      "command": [
+        "evaluation",
+        "--fixture"
+      ],
+      "args": {
+        "tasks": "<temporary>/eval/tasks.jsonl",
+        "models": "deepseek",
+        "name": "test",
+        "configs": "full",
+        "repeats": 1,
+        "workers": 1,
+        "filter": null,
+        "judge_model": null,
+        "include_unverified": false,
+        "skip_l3": false,
+        "no_report": true,
+        "db": "data/car_sales.duckdb",
+        "semantic": "semantic/metrics.yaml",
+        "registry": "config/models.yaml",
+        "config_file": "evals/configs.yaml",
+        "runs_dir": "<temporary>/eval/runs",
+        "reports_dir": "<temporary>/eval/reports"
+      },
+      "git_commit": "c92028202670457404dd4ae858812dbc38b640d5",
+      "dirty": false,
+      "contract_version": "v1.32",
+      "task_hashes": {
+        "<temporary>/eval/tasks.jsonl": "5f20ec80abfb79ee2058610516a086618cea1c7b5975e1113b01785ccabf44b0"
+      },
+      "models": [
+        "deepseek"
+      ],
+      "configs": [
+        "full"
+      ],
+      "repeats": 1,
+      "judge_model": null,
+      "task_ids": [
+        "t1"
+      ],
+      "config_definitions": {
+        "full": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": true
+        },
+        "full_tools30": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": true,
+          "max_tool_calls": 30
+        },
+        "no_semantic": {
+          "semantic_layer": false,
+          "clarify": true,
+          "self_check": true
+        },
+        "no_clarify": {
+          "semantic_layer": true,
+          "clarify": false,
+          "self_check": true
+        },
+        "no_self_check": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": false
+        },
+        "all_off": {
+          "semantic_layer": false,
+          "clarify": false,
+          "self_check": false
+        }
+      },
+      "started_at": "2015-07-21T00:00:00+00:00",
+      "ended_at": "2015-07-21T00:00:00+00:00",
+      "execution_mode": "injected_test_runner",
+      "tasks": [
+        {
+          "task_id": "t1",
+          "category": "L1",
+          "question": "问题t1",
+          "group_id": null,
+          "expect_clarify": false,
+          "gold": {
+            "reference_sql": null,
+            "reference_py": null,
+            "type": "value",
+            "value": 100.0,
+            "tolerance": 0.01,
+            "abs_tolerance": null,
+            "compare_abs": false
+          },
+          "constraints": [],
+          "tags": [],
+          "source": "manual",
+          "verified": true,
+          "notes": ""
+        }
+      ],
+      "resumes": []
+    },
+    "record": {
+      "task_id": "t1",
+      "run_id": "eval_00000018000000000000000000000000",
+      "repeat": 1,
+      "eval_run": "test",
+      "config_name": "full",
+      "config": {
+        "model": "deepseek",
+        "semantic_layer": true,
+        "clarify": true,
+        "self_check": true,
+        "max_tool_calls": null
+      },
+      "status": "answered",
+      "confidence": "high",
+      "clarified": false,
+      "final": {
+        "conclusion": "答案",
+        "key_numbers": [
+          {
+            "name": "n0",
+            "value": 100.0,
+            "unit": "USD",
+            "sample_size": 50,
+            "result_ref": "r_00000001"
+          }
+        ],
+        "caveats": []
+      },
+      "scores": {
+        "correct": true,
+        "match_ratio": 1.0,
+        "match_transform": "none",
+        "rubric": null,
+        "constraints": {}
+      },
+      "failure_type": null,
+      "failure_type_source": null,
+      "trace_id": null,
+      "latency_s": 2.0,
+      "tokens": {
+        "input": 100,
+        "output": 20,
+        "cache_hit": 50,
+        "total": 120
+      },
+      "steps_summary": {
+        "prepare": 0,
+        "execute": 0,
+        "check": 0,
+        "errors": 0
+      },
+      "git_commit": "c92028202670457404dd4ae858812dbc38b640d5",
+      "error_category": null,
+      "error_type": null,
+      "lookup_terms_raw_count": null,
+      "clarification": null
+    },
+    "record_key": [
+      "t1",
+      "deepseek",
+      "full",
+      1
+    ],
+    "identity": {
+      "git_commit": "c92028202670457404dd4ae858812dbc38b640d5",
+      "dirty": false,
+      "contract_version": "v1.32",
+      "task_hashes": {
+        "<temporary>/eval/tasks.jsonl": "5f20ec80abfb79ee2058610516a086618cea1c7b5975e1113b01785ccabf44b0"
+      },
+      "models": [
+        "deepseek"
+      ],
+      "configs": [
+        "full"
+      ],
+      "repeats": 1,
+      "judge_model": null,
+      "task_ids": [
+        "t1"
+      ],
+      "config_definitions": {
+        "full": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": true
+        },
+        "full_tools30": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": true,
+          "max_tool_calls": 30
+        },
+        "no_semantic": {
+          "semantic_layer": false,
+          "clarify": true,
+          "self_check": true
+        },
+        "no_clarify": {
+          "semantic_layer": true,
+          "clarify": false,
+          "self_check": true
+        },
+        "no_self_check": {
+          "semantic_layer": true,
+          "clarify": true,
+          "self_check": false
+        },
+        "all_off": {
+          "semantic_layer": false,
+          "clarify": false,
+          "self_check": false
+        }
+      }
+    }
+  }
+}

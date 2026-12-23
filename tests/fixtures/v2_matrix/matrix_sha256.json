@@ -1,0 +1,6 @@
+{
+  "algorithm": "SHA-256",
+  "input_format": "SQL strings in declared metric, dimension (scalar first), time-range order, joined with newline, no trailing newline, encoded as UTF-8",
+  "count": 1130,
+  "sha256": "62847ffbc7eb9eaaa795755ab0d566d388997226f83008b10f081a4b239e8c89"
+}
