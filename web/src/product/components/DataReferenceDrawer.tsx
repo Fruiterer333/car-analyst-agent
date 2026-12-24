@@ -33,6 +33,45 @@ import {
 } from "../api";
 import { EChartBox } from "./EChartBox";
 
+function CatalogTable({
+  title,
+  rows,
+  columns,
+}: {
+  title: string;
+  rows?: Record<string, unknown>[];
+  columns: Record<string, string>;
+}) {
+  if (!rows?.length) return null;
+  return (
+    <div className="catalog-table">
+      <table>
+        <caption>{title}</caption>
+        <thead>
+          <tr>
+            {Object.entries(columns).map(([key, label]) => (
+              <th key={key}>{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={String(row.name)}>
+              {Object.keys(columns).map((key) => (
+                <td key={key}>
+                  {Array.isArray(row[key])
+                    ? row[key].join(", ")
+                    : String(row[key] ?? "—")}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 interface DataReferenceDrawerProps {
   dataset?: "v1" | "v2";
   open: boolean;
@@ -47,6 +86,7 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
   onClose,
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const [catalog, setCatalog] = useState<MetricsCatalog>({
     metrics: [],
     dimensions: [],
@@ -107,7 +147,7 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
         trigger: "axis",
         axisPointer: { type: "shadow" },
       },
-      grid: { left: 48, right: 16, top: 20, bottom: 44 },
+      grid: { containLabel: true, left: 12, right: 36, top: 20, bottom: 16 },
       xAxis: {
         type: "category",
         data: weeklyPoints.map((p) => p.week),
@@ -190,14 +230,10 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
       }
       width="min(680px, 92vw)"
       open={open}
+      afterOpenChange={setDrawerVisible}
       onClose={onClose}
     >
       <Spin spinning={loading}>
-        {catalog.tables && <section aria-label="多表字典">
-          <h3>表与粒度</h3>{catalog.tables.map((table) => <p key={String(table.name)}>{String(table.name)} · {String(table.grain)} · 主键 {String(table.primary_key)}</p>)}
-          <h3>声明关联</h3>{catalog.relationships?.map((relation) => <p key={String(relation.name)}>{String(relation.left)} → {String(relation.right)} · {String(relation.cardinality)}</p>)}
-          <h3>时间字段</h3>{catalog.time_fields?.map((field) => <p key={String(field.name)}>{String(field.label)} · {String(field.column)}</p>)}
-        </section>}
         <Tabs
           defaultActiveKey="overview"
           items={[
@@ -208,6 +244,33 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
                 <div
                   style={{ display: "flex", flexDirection: "column", gap: 18 }}
                 >
+                  {catalog.tables && (
+                    <section className="catalog" aria-label="多表字典">
+                      <CatalogTable
+                        title="表与粒度"
+                        rows={catalog.tables}
+                        columns={{
+                          name: "表名",
+                          grain: "粒度",
+                          primary_key: "主键",
+                        }}
+                      />
+                      <CatalogTable
+                        title="声明关联"
+                        rows={catalog.relationships}
+                        columns={{
+                          left: "左表字段",
+                          right: "右表字段",
+                          cardinality: "关联类型",
+                        }}
+                      />
+                      <CatalogTable
+                        title="时间字段"
+                        rows={catalog.time_fields}
+                        columns={{ label: "名称", column: "字段" }}
+                      />
+                    </section>
+                  )}
                   {/* 覆盖区间卡片 */}
                   <div
                     style={{
@@ -301,7 +364,10 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
                     </div>
 
                     {weeklyPoints.length > 0 ? (
-                      <EChartBox option={weeklyChartOption} height={260} />
+                      <EChartBox
+                        option={weeklyChartOption}
+                        visible={drawerVisible}
+                      />
                     ) : (
                       <Empty
                         image={Empty.PRESENTED_IMAGE_SIMPLE}

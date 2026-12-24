@@ -15,7 +15,11 @@ import {
   BookOutlined,
   EditOutlined,
   SettingOutlined,
-  ThunderboltOutlined,
+  BarChartOutlined,
+  CalendarOutlined,
+  QuestionCircleOutlined,
+  ArrowRightOutlined,
+  DatabaseOutlined,
 } from "@ant-design/icons";
 import {
   DEFAULT_AGENT_CONFIG,
@@ -23,6 +27,7 @@ import {
   type MetaInfo,
   type RunRecord,
 } from "../api";
+import { VehicleSketch } from "./VehicleSketch";
 import { RunTurnCard } from "./RunTurnCard";
 
 interface ChatWorkspaceProps {
@@ -42,6 +47,11 @@ interface ChatWorkspaceProps {
   onOpenDataRef: () => void;
 }
 
+const EXAMPLE_ICONS = [
+  BarChartOutlined,
+  CalendarOutlined,
+  QuestionCircleOutlined,
+];
 const EXAMPLE_CATEGORY_TAGS = [
   "90 天成交排行",
   "30 天成交排行",
@@ -64,12 +74,20 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
   onSelectClarification,
   onOpenDataRef,
 }) => {
-  const [reference, setReference] = useState<{ id: string; session: string | null } | null>(null);
-  const selectedReference = reference?.session === sessionId ? runs.find((r) => r.id === reference.id) : undefined;
+  const [reference, setReference] = useState<{
+    id: string;
+    session: string | null;
+  } | null>(null);
+  const selectedReference =
+    reference?.session === sessionId
+      ? runs.find((r) => r.id === reference.id)
+      : undefined;
   useEffect(() => {
     if (!selectedReference) setReference(null);
   }, [selectedReference]);
-  useEffect(() => { setReference(null); }, [dataset]);
+  useEffect(() => {
+    setReference(null);
+  }, [dataset]);
   const [draft, setDraft] = useState<string>("");
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -99,6 +117,10 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
     runs[runs.length - 1]?.status,
     runs[runs.length - 1]?.steps.length,
   ]);
+
+  const running = runs.some(
+    (run) => run.status === "queued" || run.status === "running",
+  );
 
   const handleSend = () => {
     const q = draft.trim();
@@ -242,13 +264,92 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
     </div>
   );
 
+  const composer = (
+    <div className="composer-dock">
+      {selectedReference && (
+        <div className="followup-reference" role="status">
+          <span>基于：{selectedReference.question.slice(0, 80)}</span>
+          <button
+            type="button"
+            aria-label="取消引用"
+            onClick={() => setReference(null)}
+          >
+            ×
+          </button>
+          <div>
+            将沿用：
+            {selectedReference.followupCandidate?.time
+              ? `时间 ${selectedReference.followupCandidate.time.start} 至 ${selectedReference.followupCandidate.time.end}`
+              : "时间未核实"}
+            {selectedReference.followupCandidate?.metric
+              ? ` · 指标 ${selectedReference.followupCandidate.metric.label}`
+              : " · 指标未核实"}
+          </div>
+          <small>车型、地区等筛选条件不会自动带入，请在追问里写明。</small>
+        </div>
+      )}
+      <div className="composer-card">
+        <Input.TextArea
+          aria-label="分析问题"
+          ref={inputRef}
+          variant="borderless"
+          autoSize={{ minRows: 1, maxRows: 5 }}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="输入分析问题，按 Enter 发送，Shift + Enter 换行"
+          style={{ padding: "2px 0", fontSize: 14.5, resize: "none" }}
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter" &&
+              !e.shiftKey &&
+              !e.nativeEvent.isComposing
+            ) {
+              e.preventDefault();
+              handleSend();
+            }
+          }}
+        />
+        <div className="composer-bottom-bar">
+          <span className="composer-hint">
+            {!selectedModel
+              ? "当前无法提交，可先编辑问题。"
+              : running
+                ? "正在执行当前分析，请稍候…"
+                : meta.fake
+                  ? "离线演示不支持追问；每个问题独立分析"
+                  : "普通输入独立分析；点回答上的「基于此追问」可沿用已核实时间和指标"}
+          </span>
+          <Button
+            type="primary"
+            icon={<ArrowUpOutlined />}
+            disabled={!draft.trim() || isBusy}
+            loading={isBusy && Boolean(selectedModel)}
+            onClick={handleSend}
+          >
+            提问分析
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <main className="workspace-main">
       <header className="workspace-header">
         <div className="workspace-header-left">
-          <Select aria-label="数据集" value={dataset} disabled={isBusy} onChange={onChangeDataset}
-            options={[{value:'v1',label:'v1 单表'},{value:'v2',label:'v2 多表'}]} />
-          <Tag>{dataset === 'v2' ? 'v2 多表' : 'v1 单表'}</Tag>
+          <DatabaseOutlined className="dataset-icon" />
+          <Select
+            variant="borderless"
+            aria-label="数据集"
+            value={dataset}
+            disabled={isBusy}
+            onChange={onChangeDataset}
+            options={[
+              { value: "v1", label: "v1 单表" },
+              { value: "v2", label: "v2 多表" },
+            ]}
+          />
+
           <div className="workspace-title">{sessionTitle}</div>
           {meta.fake && (
             <Tooltip title="后端离线模式：脚本调用真实数据库与工具，不调用模型">
@@ -270,7 +371,8 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
 
         <div className="workspace-header-right">
           <Button
-            size="small"
+            className="reference-button"
+            type="text"
             icon={<BookOutlined />}
             onClick={onOpenDataRef}
             style={{ borderRadius: 8 }}
@@ -279,14 +381,16 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           </Button>
 
           <Select
-            size="small"
-            value={selectedModel}
+            aria-label="分析模型"
+            placeholder="暂无可用模型"
+            disabled={!meta.models.length}
+            value={selectedModel || undefined}
             onChange={onChangeModel}
             options={meta.models.map((m) => ({
               value: m.id,
               label: m.label,
             }))}
-            style={{ minWidth: 136 }}
+            className="model-picker"
             popupMatchSelectWidth={false}
           />
 
@@ -312,51 +416,62 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
       <div className="chat-scroll-area" ref={scrollRef}>
         {runs.length === 0 ? (
           <div className="empty-welcome">
-            <div className="empty-hero-badge">
-              <ThunderboltOutlined />
-              <span>无需编写 SQL · 中文直接提问</span>
-            </div>
-            <h1 className="empty-hero-title">想了解哪些二手车拍卖成交规律？</h1>
-            <p className="empty-hero-desc">
-              {meta.coverage.start && meta.coverage.end
-                ? `数据时间范围：${meta.coverage.start} 至 ${meta.coverage.end}。`
-                : ""}
-              通过数据库查询与统计计算，查看样本量与数据边界说明。
-            </p>
-
-            <div className="sample-grid">
-              {meta.example_questions.slice(0, 4).map((q, idx) => (
-                <div
-                  key={q}
-                  className="sample-card"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => {
-                    if (!isBusy) onSubmitQuestion(q);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !isBusy) onSubmitQuestion(q);
-                  }}
-                >
-                  <div className="sample-card-text">{q}</div>
-                  <div className="sample-card-footer">
-                    <span>{EXAMPLE_CATEGORY_TAGS[idx] || "数据分析示例"}</span>
-                    <Tooltip title="填入输入框编辑后再发送">
-                      <Button
-                        size="small"
-                        type="text"
-                        icon={<EditOutlined />}
-                        style={{ color: "#6b7280", fontSize: 12 }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleEditQuestion(q);
-                        }}
-                      />
-                    </Tooltip>
-                  </div>
+            <div className="welcome-intro">
+              <div>
+                <div className="empty-hero-badge">
+                  <BarChartOutlined /> 车辆拍卖分析
                 </div>
-              ))}
+                <h1 className="empty-hero-title">想了解哪些成交规律？</h1>
+                <p className="empty-hero-desc">
+                  用中文提问，查看成交数据、可视化图表与查询依据。
+                </p>
+                {meta.coverage.start && meta.coverage.end && (
+                  <div className="coverage">
+                    <CalendarOutlined /> 数据范围　{meta.coverage.start} 至{" "}
+                    {meta.coverage.end}
+                  </div>
+                )}
+              </div>
+              <VehicleSketch />
             </div>
+            {composer}
+            {meta.example_questions.length > 0 && (
+              <section className="examples">
+                <h2>试试这些问题</h2>
+                <div className="sample-grid">
+                  {meta.example_questions.slice(0, 4).map((q, idx) => {
+                    const Icon = EXAMPLE_ICONS[idx] || BarChartOutlined;
+                    return (
+                      <div key={q} className="sample-card">
+                        <button
+                          type="button"
+                          className="sample-submit"
+                          disabled={isBusy}
+                          onClick={() => onSubmitQuestion(q)}
+                        >
+                          <span className="sample-label">
+                            <Icon />
+                            {EXAMPLE_CATEGORY_TAGS[idx] || "数据分析示例"}
+                          </span>
+                          <span className="sample-card-text">{q}</span>
+                          <ArrowRightOutlined className="sample-arrow" />
+                        </button>
+                        <Tooltip title="填入输入框编辑后再发送">
+                          <Button
+                            size="small"
+                            type="text"
+                            className="sample-edit"
+                            aria-label={`编辑问题：${q}`}
+                            icon={<EditOutlined />}
+                            onClick={() => handleEditQuestion(q)}
+                          />
+                        </Tooltip>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
           </div>
         ) : (
           <div className="chat-container">
@@ -366,8 +481,18 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                 run={run}
                 disabledActions={isBusy}
                 onSelectClarification={onSelectClarification}
-                onFollowup={!meta.fake && (run.dataset || "v1") === dataset ? (r) => { setReference({ id: r.id, session: sessionId }); inputRef.current?.focus(); } : undefined}
-                onRetryQuestion={(q) => { setReference(null); onSubmitQuestion(q); }}
+                onFollowup={
+                  !meta.fake && (run.dataset || "v1") === dataset
+                    ? (r) => {
+                        setReference({ id: r.id, session: sessionId });
+                        inputRef.current?.focus();
+                      }
+                    : undefined
+                }
+                onRetryQuestion={(q) => {
+                  setReference(null);
+                  onSubmitQuestion(q);
+                }}
                 onEditQuestion={handleEditQuestion}
               />
             ))}
@@ -375,57 +500,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         )}
       </div>
 
-      <div className="composer-dock">
-        {selectedReference && (
-          <div className="followup-reference" role="status">
-            <span>基于：{selectedReference.question.slice(0, 80)}</span>
-            <button type="button" aria-label="取消引用" onClick={() => setReference(null)}>×</button>
-            <div>将沿用：{selectedReference.followupCandidate?.time
-              ? `时间 ${selectedReference.followupCandidate.time.start} 至 ${selectedReference.followupCandidate.time.end}` : '时间未核实'}
-              {selectedReference.followupCandidate?.metric ? ` · 指标 ${selectedReference.followupCandidate.metric.label}` : ' · 指标未核实'}</div>
-            <small>车型、地区等筛选条件不会自动带入，请在追问里写明。</small>
-          </div>
-        )}
-        <div className="composer-card">
-          <Input.TextArea
-            aria-label="分析问题"
-            ref={inputRef}
-            variant="borderless"
-            autoSize={{ minRows: 1, maxRows: 5 }}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder="输入你的业务问题，例如：最近90天成交量前五的车型有哪些？（Enter 发送，Shift + Enter 换行）"
-            style={{ padding: "2px 0", fontSize: 14.5, resize: "none" }}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault();
-                handleSend();
-              }
-            }}
-          />
-          <div className="composer-bottom-bar">
-            <span className="composer-hint">
-              {isBusy
-                ? "正在执行当前分析，请稍候…"
-                : meta.fake ? "离线演示不支持追问；每个问题独立分析" : "普通输入独立分析；点回答上的「基于此追问」可沿用已核实时间和指标"}
-            </span>
-            <Button
-              type="primary"
-              shape="round"
-              icon={<ArrowUpOutlined />}
-              disabled={!draft.trim() || isBusy}
-              loading={isBusy}
-              onClick={handleSend}
-            >
-              提问分析
-            </Button>
-          </div>
-        </div>
-      </div>
+      {runs.length > 0 && composer}
     </main>
   );
 };

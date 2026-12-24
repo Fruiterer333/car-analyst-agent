@@ -323,8 +323,8 @@ export const App: React.FC = () => {
       />
 
       {initError ? (
-        <main className="workspace-main">
-          <Alert type="error" message="后端连接失败，请检查服务后刷新页面。" />
+        <div className="workspace-main disconnected">
+          <Alert showIcon type="warning" message="后端连接失败，请检查服务后刷新页面。" />
           <ChatWorkspace
             sessionId={null}
             sessionTitle="新建分析对话"
@@ -339,7 +339,7 @@ export const App: React.FC = () => {
             onSelectClarification={() => undefined}
             onOpenDataRef={() => setDataRefOpen(true)}
           />
-        </main>
+        </div>
       ) : activeView === "chat" ? (
         <ChatWorkspace
           dataset={dataset}
