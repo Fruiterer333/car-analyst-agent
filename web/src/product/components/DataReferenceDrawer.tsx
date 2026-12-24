@@ -86,6 +86,7 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
   onClose,
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const [catalog, setCatalog] = useState<MetricsCatalog>({
     metrics: [],
     dimensions: [],
@@ -146,7 +147,7 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
         trigger: "axis",
         axisPointer: { type: "shadow" },
       },
-      grid: { left: 48, right: 16, top: 20, bottom: 44 },
+      grid: { containLabel: true, left: 12, right: 36, top: 20, bottom: 16 },
       xAxis: {
         type: "category",
         data: weeklyPoints.map((p) => p.week),
@@ -229,6 +230,7 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
       }
       width="min(680px, 92vw)"
       open={open}
+      afterOpenChange={setDrawerVisible}
       onClose={onClose}
     >
       <Spin spinning={loading}>
@@ -362,7 +364,10 @@ export const DataReferenceDrawer: React.FC<DataReferenceDrawerProps> = ({
                     </div>
 
                     {weeklyPoints.length > 0 ? (
-                      <EChartBox option={weeklyChartOption} height={260} />
+                      <EChartBox
+                        option={weeklyChartOption}
+                        visible={drawerVisible}
+                      />
                     ) : (
                       <Empty
                         image={Empty.PRESENTED_IMAGE_SIMPLE}

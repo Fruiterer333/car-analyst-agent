@@ -959,11 +959,6 @@ button:focus-visible {
 .analyst-step-done-line {
   padding: 4px 0;
 }
-.step-detail {
-  white-space: pre-wrap;
-  max-height: 180px;
-  overflow: auto;
-}
 .analyst-running-active {
   background: var(--brand-soft);
   padding: 12px;
@@ -1051,7 +1046,7 @@ button:focus-visible {
 }
 .eval-overview {
   display: grid;
-  grid-template-columns: minmax(270px, 29%) minmax(0, 1fr);
+  grid-template-columns: minmax(310px, 30%) minmax(0, 1fr);
   gap: 20px;
 }
 .eval-score:only-child {
@@ -1072,6 +1067,8 @@ button:focus-visible {
 .score-details {
   display: grid;
   gap: 8px;
+  line-height: 1.65;
+  text-wrap: balance;
   padding-top: 16px;
   margin-top: auto;
   border-top: 1px solid var(--border-light);
@@ -1280,6 +1277,28 @@ button:focus-visible {
     min-height: 48px;
   }
 }
+@media (max-width: 540px) {
+  .analyst-meta-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .analyst-meta-bar strong {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .analyst-meta-bar .confidence {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .analyst-meta-bar .analyst-meta-btn {
+    grid-row: 2;
+    align-self: stretch;
+    padding-inline: 8px;
+    gap: 4px;
+    min-width: 0;
+  }
+}
 @media (max-width: 400px) {
   .workspace-header-left .ant-select {
     min-width: 0;
@@ -1292,5 +1311,14 @@ button:focus-visible {
   }
   .workspace-header-left .ant-tag {
     padding-inline: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .workspace-header:has(.model-picker) {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  .workspace-header-right:has(.model-picker) {
+    flex-basis: 100%;
   }
 }

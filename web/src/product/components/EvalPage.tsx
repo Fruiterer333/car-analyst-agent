@@ -302,7 +302,12 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                         )}
                         {summary.extraMetrics.map((em) => (
                           <div key={em.label} className="tabular-nums">
-                            {em.label}：<strong>{em.value}</strong>
+                            {em.label}：
+                            {typeof em.value === "number" ? (
+                              <strong>{em.value}</strong>
+                            ) : (
+                              <span>{em.value}</span>
+                            )}
                           </div>
                         ))}
                       </div>

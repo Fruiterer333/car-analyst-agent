@@ -136,9 +136,11 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
   const caveats = run.answer?.caveats || [];
 
   const hasMetaLinks =
-    Boolean(confidenceText) ||
-    (!isRunning && run.steps.length > 0) ||
-    run.sqlQueries.length > 0;
+    Boolean(confidenceText) || run.steps.length > 0 || run.sqlQueries.length > 0;
+  const showFootnote =
+    !isRunning &&
+    run.status !== "clarification_needed" &&
+    (caveats.length > 0 || hasMetaLinks);
 
   const handleCopySql = async (sqlText: string) => {
     try {
@@ -276,7 +278,9 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
 
         {!isRunning && run.answer && (
           <>
-            <div className="answer-label">分析结论</div>
+            {run.status === "answered" && (
+              <div className="answer-label">分析结论</div>
+            )}
             <p className="analyst-prose">{run.answer.conclusion}</p>
 
             {keyNumbers.length > 0 && (
@@ -403,7 +407,7 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </div>
         )}
 
-        {!isRunning && (caveats.length > 0 || hasMetaLinks) && (
+        {showFootnote && (
           <div className="analyst-footnote">
             {caveats.map((item, idx) => (
               <div key={idx} className="analyst-caveat-line">
@@ -463,12 +467,7 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
                     <span className="tabular-nums" style={{ color: "#9ca3af" }}>
                       {idx + 1}.
                     </span>
-                    <div>
-                      <span>{st.label}</span>
-                      {st.detail && (
-                        <div className="step-detail">{st.detail}</div>
-                      )}
-                    </div>
+                    <span>{st.label}</span>
                   </div>
                 ))}
               </div>
