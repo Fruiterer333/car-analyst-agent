@@ -4,6 +4,7 @@ import {
   Drawer,
   Empty,
   Input,
+  Progress,
   Select,
   Space,
   Spin,
@@ -155,7 +156,7 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
           return `${item.category}：${toPercentText(item.accuracy)}${countPart}`;
         },
       },
-      grid: { left: 120, right: 48, top: 12, bottom: 24 },
+      grid: { left: 12, containLabel: true, right: 54, top: 12, bottom: 24 },
       xAxis: {
         type: "value",
         max: 100,
@@ -165,16 +166,23 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
       yAxis: {
         type: "category",
         data: cats.map((c) => c.category),
-        axisLabel: { color: "#374151", fontSize: 12 },
+        axisLabel: {
+          color: "#374151",
+          fontSize: 12,
+          width: 94,
+          overflow: "truncate",
+        },
         axisLine: { lineStyle: { color: "#e5e7eb" } },
       },
       series: [
         {
           type: "bar",
-          barMaxWidth: 20,
+          barMaxWidth: 13,
+          showBackground: true,
+          backgroundStyle: { color: "#f0f4fb", borderRadius: 4 },
           data: cats.map((c) => toPercentNumber(c.accuracy)),
           itemStyle: {
-            color: "#2563eb",
+            color: "#1d4ed8",
             borderRadius: [0, 4, 4, 0],
           },
           label: {
@@ -194,21 +202,21 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
       <header className="workspace-header">
         <div className="workspace-header-left">
           <Button
-            size="small"
+            size="middle"
             type="text"
             icon={<ArrowLeftOutlined />}
             onClick={onBackToChat}
           >
             返回对话
           </Button>
-          <span style={{ color: "#d1d5db" }}>|</span>
+
           <div className="workspace-title">评测记录</div>
         </div>
 
         <div className="workspace-header-right">
           {evalRuns.length > 0 && (
             <Select
-              size="small"
+              size="middle"
               aria-label="评测运行"
               value={selectedRunName}
               onChange={setSelectedRunName}
@@ -219,11 +227,12 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                     ? `${r.name}（${toPercentText(r.accuracy)}）`
                     : r.label || r.name,
               }))}
-              style={{ minWidth: 220 }}
+              className="eval-run-picker"
+              popupMatchSelectWidth={false}
             />
           )}
           <Button
-            size="small"
+            size="middle"
             icon={<ReloadOutlined />}
             onClick={() => void loadRuns()}
           >
@@ -236,39 +245,12 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
         <Spin spinning={runsLoading || detailLoading}>
           <div className="eval-container">
             {evalRuns.length === 0 ? (
-              <div
-                style={{
-                  background: "#ffffff",
-                  border: "1px solid #e5e7eb",
-                  borderRadius: 14,
-                  padding: "56px 24px",
-                }}
-              >
+              <div className="panel eval-empty">
                 <Empty
                   description={
-                    <div
-                      style={{
-                        maxWidth: 460,
-                        margin: "8px auto 0",
-                        color: "#4b5563",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontWeight: 600,
-                          fontSize: 14.5,
-                          marginBottom: 4,
-                        }}
-                      >
-                        暂无可展示的评测记录
-                      </div>
-                      <div
-                        style={{
-                          fontSize: 13,
-                          color: "#6b7280",
-                          lineHeight: 1.6,
-                        }}
-                      >
+                    <div className="empty-description">
+                      <div className="panel-title">暂无可展示的评测记录</div>
+                      <div className="empty-caption">
                         {loadError
                           ? "加载评测运行列表失败，请检查后端后重试。"
                           : "后端尚未产生历史评测运行记录。"}
@@ -288,61 +270,26 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
               <>
                 {/* 1. 总体准确率（按题多数）与分题型准确率汇总 */}
                 {summary && (
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        summary.categories.length > 0 ? "300px 1fr" : "1fr",
-                      gap: 16,
-                    }}
-                  >
-                    <div
-                      style={{
-                        background: "#ffffff",
-                        border: "1px solid #e5e7eb",
-                        borderRadius: 14,
-                        padding: "20px 22px",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        gap: 14,
-                      }}
-                    >
+                  <div className="eval-overview">
+                    <div className="panel eval-score">
                       <div>
-                        <div
-                          style={{
-                            fontSize: 12.5,
-                            color: "#6b7280",
-                            fontWeight: 600,
-                          }}
-                        >
+                        <div className="panel-title">
                           总体准确率（按题多数）
                         </div>
-                        <div
-                          className="tabular-nums"
-                          style={{
-                            fontSize: 36,
-                            fontWeight: 700,
-                            color: "#1d4ed8",
-                            marginTop: 6,
-                            letterSpacing: "-0.02em",
-                          }}
-                        >
+                        <div className="score-value tabular-nums">
                           {toPercentText(summary.accuracy)}
                         </div>
                       </div>
 
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 6,
-                          fontSize: 13,
-                          color: "#4b5563",
-                          borderTop: "1px solid #f1f5f9",
-                          paddingTop: 12,
-                        }}
-                      >
+                      {typeof summary.accuracy === "number" &&
+                        Number.isFinite(summary.accuracy) && (
+                          <Progress
+                            percent={toPercentNumber(summary.accuracy)}
+                            showInfo={false}
+                            strokeColor="#1d4ed8"
+                          />
+                        )}
+                      <div className="score-details">
                         {typeof summary.total === "number" && (
                           <div className="tabular-nums">
                             评测总题数：<strong>{summary.total}</strong> 题
@@ -362,24 +309,8 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                     </div>
 
                     {summary.categories.length > 0 && (
-                      <div
-                        style={{
-                          background: "#ffffff",
-                          border: "1px solid #e5e7eb",
-                          borderRadius: 14,
-                          padding: "18px 22px",
-                        }}
-                      >
-                        <div
-                          style={{
-                            fontSize: 13.5,
-                            fontWeight: 600,
-                            color: "#111827",
-                            marginBottom: 8,
-                          }}
-                        >
-                          各类题目准确率
-                        </div>
+                      <div className="panel eval-chart">
+                        <div className="panel-title">各类题目准确率</div>
                         <EChartBox
                           option={categoryChartOption}
                           height={Math.max(
@@ -393,36 +324,20 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                 )}
 
                 {/* 2. 逐题筛选与列表 */}
-                <div
-                  style={{
-                    background: "#ffffff",
-                    border: "1px solid #e5e7eb",
-                    borderRadius: 14,
-                    padding: "18px 20px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 12,
-                      marginBottom: 14,
-                    }}
-                  >
-                    <span style={{ fontSize: 14, fontWeight: 600 }}>
+                <div className="panel eval-records">
+                  <div className="eval-toolbar">
+                    <span className="panel-title">
                       逐次评测记录（{filteredRecords.length} / {records.length}
                       ）
                     </span>
 
                     <Space wrap>
                       <Select
-                        size="small"
+                        size="middle"
                         aria-label="题目类别"
                         value={categoryFilter}
                         onChange={setCategoryFilter}
-                        style={{ minWidth: 140 }}
+                        className="category-filter"
                         options={[
                           { value: "ALL", label: "全部题目类别" },
                           ...categoryOptions.map((c) => ({
@@ -432,11 +347,11 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                         ]}
                       />
                       <Select
-                        size="small"
+                        size="middle"
                         aria-label="判定结果"
                         value={resultFilter}
                         onChange={setResultFilter}
-                        style={{ width: 116 }}
+                        className="result-filter"
                         options={[
                           { value: "ALL", label: "全部结果" },
                           { value: "PASS", label: "仅看通过" },
@@ -444,20 +359,21 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                         ]}
                       />
                       <Input
-                        size="small"
+                        size="middle"
                         allowClear
-                        prefix={<SearchOutlined style={{ color: "#9ca3af" }} />}
+                        prefix={<SearchOutlined className="search-icon" />}
                         placeholder="搜索题号…"
                         value={searchText}
                         onChange={(e) => setSearchText(e.target.value)}
-                        style={{ width: 220 }}
+                        className="eval-search"
                       />
                     </Space>
                   </div>
 
                   <Table<EvalRecordItem>
+                    scroll={{ x: 730 }}
                     rowKey="id"
-                    size="small"
+                    size="middle"
                     dataSource={filteredRecords}
                     pagination={{ pageSize: 12, showSizeChanger: false }}
                     columns={[
@@ -486,7 +402,7 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                           if (passed === true) {
                             return (
                               <Tag color="success" bordered={false}>
-                                <CheckCircleFilled style={{ marginRight: 4 }} />
+                                <CheckCircleFilled className="result-icon" />
                                 通过
                               </Tag>
                             );
@@ -494,7 +410,7 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                           if (passed === false) {
                             return (
                               <Tag color="error" bordered={false}>
-                                <CloseCircleFilled style={{ marginRight: 4 }} />
+                                <CloseCircleFilled className="result-icon" />
                                 未通过
                               </Tag>
                             );
@@ -504,6 +420,7 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                       },
                       {
                         title: "耗时",
+                        align: "right",
                         dataIndex: "durationSeconds",
                         width: 88,
                         render: (sec?: number) =>
@@ -523,7 +440,7 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
                           <Button
                             type="link"
                             size="small"
-                            style={{ padding: 0 }}
+                            className="detail-link"
                             onClick={() => {
                               setActiveRecord(rec);
                               void fetchEvalRecordDetail(selectedRunName, rec)
@@ -556,8 +473,8 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
         onClose={() => setActiveRecord(null)}
       >
         {activeRecord && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="eval-detail">
+            <div className="detail-tags">
               {activeRecord.category && <Tag>{activeRecord.category}</Tag>}
               {activeRecord.passed === true && <Tag color="success">通过</Tag>}
               {activeRecord.passed === false && <Tag color="error">未通过</Tag>}
@@ -567,30 +484,18 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
             </div>
 
             <div>
-              <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              <Typography.Text type="secondary" className="detail-label">
                 评测问题
               </Typography.Text>
-              <div style={{ fontSize: 14.5, fontWeight: 600, marginTop: 4 }}>
-                {activeRecord.question}
-              </div>
+              <div className="detail-question">{activeRecord.question}</div>
             </div>
 
             {activeRecord.expected && (
               <div>
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                <Typography.Text type="secondary" className="detail-label">
                   参考标准答案
                 </Typography.Text>
-                <div
-                  style={{
-                    marginTop: 4,
-                    padding: "10px 12px",
-                    background: "#f8fafc",
-                    borderRadius: 8,
-                    border: "1px solid #e5e7eb",
-                    fontSize: 13.5,
-                    whiteSpace: "pre-wrap",
-                  }}
-                >
+                <div className="detail-answer expected">
                   {activeRecord.expected}
                 </div>
               </div>
@@ -598,41 +503,19 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
 
             {activeRecord.actual && (
               <div>
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                <Typography.Text type="secondary" className="detail-label">
                   Agent 实际回答
                 </Typography.Text>
-                <div
-                  style={{
-                    marginTop: 4,
-                    padding: "10px 12px",
-                    background: "#ffffff",
-                    borderRadius: 8,
-                    border: "1px solid #e5e7eb",
-                    fontSize: 13.5,
-                    whiteSpace: "pre-wrap",
-                  }}
-                >
-                  {activeRecord.actual}
-                </div>
+                <div className="detail-answer">{activeRecord.actual}</div>
               </div>
             )}
 
             {activeRecord.reason && (
               <div>
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                <Typography.Text type="secondary" className="detail-label">
                   判定说明
                 </Typography.Text>
-                <div
-                  style={{
-                    marginTop: 4,
-                    padding: "10px 12px",
-                    background: "#fffbeb",
-                    borderRadius: 8,
-                    border: "1px solid #fde68a",
-                    fontSize: 13,
-                    whiteSpace: "pre-wrap",
-                  }}
-                >
+                <div className="detail-answer reason">
                   {activeRecord.reason}
                 </div>
               </div>
@@ -640,12 +523,10 @@ export const EvalPage: React.FC<EvalPageProps> = ({ onBackToChat }) => {
 
             {activeRecord.sql && (
               <div>
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                <Typography.Text type="secondary" className="detail-label">
                   执行的 SQL
                 </Typography.Text>
-                <pre className="sql-code-block" style={{ marginTop: 6 }}>
-                  {activeRecord.sql}
-                </pre>
+                <pre className="sql-code-block">{activeRecord.sql}</pre>
               </div>
             )}
           </div>

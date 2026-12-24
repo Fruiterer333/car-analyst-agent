@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button, Image, Input, Space, Table, Typography, message } from "antd";
-import { CopyOutlined } from "@ant-design/icons";
+import {
+  CopyOutlined,
+  DownOutlined,
+  BranchesOutlined,
+  CodeOutlined,
+  CommentOutlined,
+} from "@ant-design/icons";
 import {
   fetchRunResultPreview,
   getRunChartUrl,
@@ -146,21 +152,33 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
   return (
     <div className="turn-block">
       <div className="user-question-row">
-        <div className="user-question-bubble">{run.question} <span>{run.dataset === "v2" ? "v2 多表" : "v1 单表"}</span></div>
+        <div className="user-question-bubble">
+          {run.question}{" "}
+          <span>{run.dataset === "v2" ? "v2 多表" : "v1 单表"}</span>
+        </div>
       </div>
 
       <div className="analyst-reply">
-        {run.contextRunId && <div className="followup-summary">
-          <div>基于：{run.contextSnapshot?.source_question || '上一条分析'}</div>
-          {followupLines(run).map((line) => <div key={line.text} className={line.warning ? 'followup-warning' : ''}>{line.text}</div>)}
-        </div>}
-        {onFollowup && run.status === 'answered' && run.answer?.confidence !== 'low' && run.followupCandidate?.eligible &&
-          <button type="button" className="analyst-action-link" disabled={disabledActions} onClick={() => onFollowup(run)}>基于此追问</button>}
-
-        {run.connectionWarning && (
-          <div role="status">{run.connectionWarning}</div>
+        {run.contextRunId && (
+          <div className="followup-summary">
+            <div>
+              基于：{run.contextSnapshot?.source_question || "上一条分析"}
+            </div>
+            {followupLines(run).map((line) => (
+              <div
+                key={line.text}
+                className={line.warning ? "followup-warning" : ""}
+              >
+                {line.text}
+              </div>
+            ))}
+          </div>
         )}
-        {/* 1. 分析进行中：轻量文字流，不套灰框 */}
+        {run.connectionWarning && (
+          <div role="status" className="connection-warning">
+            {run.connectionWarning}
+          </div>
+        )}
         {isRunning && (
           <div className="analyst-running">
             {completedSteps.length > 0 && (
@@ -190,7 +208,6 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </div>
         )}
 
-        {/* 2. 追问澄清态：像真人分析师一样直接反问，给出干净的选项 */}
         {run.status === "clarification_needed" && run.clarification && (
           <div className="analyst-clarify">
             <p className="analyst-prose">{run.clarification.question}</p>
@@ -257,9 +274,9 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </div>
         )}
 
-        {/* 3. 正式回答：自然段落开篇 + 紧凑细线数据表 + 低调附注 */}
         {!isRunning && run.answer && (
           <>
+            <div className="answer-label">分析结论</div>
             <p className="analyst-prose">{run.answer.conclusion}</p>
 
             {keyNumbers.length > 0 && (
@@ -291,7 +308,6 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </>
         )}
 
-        {/* 4. 图表（仅在接口返回图表时自然嵌入） */}
         {run.charts.length > 0 && (
           <Image.PreviewGroup>
             <div className="analyst-figures">
@@ -309,7 +325,6 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </Image.PreviewGroup>
         )}
 
-        {/* 5. 查询结果明细表（仅在接口返回结果表引用时渲染） */}
         {run.resultRefs.length > 0 && (
           <div className="analyst-tables">
             {run.resultRefs.map((refItem) => {
@@ -318,6 +333,12 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
 
               const columns = tableData.columns.map((col, colIdx) => ({
                 title: col,
+                align:
+                  typeof tableData.rows.find((row) => row[colIdx] != null)?.[
+                    colIdx
+                  ] === "number"
+                    ? ("right" as const)
+                    : ("left" as const),
                 dataIndex: String(colIdx),
                 key: `${col}-${colIdx}`,
                 render: (val: unknown) => {
@@ -382,7 +403,6 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </div>
         )}
 
-        {/* 6. 数据边界与元信息尾注（无底色、无图标、无彩色胶囊） */}
         {!isRunning && (caveats.length > 0 || hasMetaLinks) && (
           <div className="analyst-footnote">
             {caveats.map((item, idx) => (
@@ -393,14 +413,18 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
 
             {hasMetaLinks && (
               <div className="analyst-meta-bar">
-                {confidenceText && <span>{confidenceText}</span>}
+                {(run.steps.length > 0 || run.sqlQueries.length > 0) && (
+                  <strong>分析过程 / 证据</strong>
+                )}
 
                 {run.steps.length > 0 && (
                   <button
                     type="button"
                     className="analyst-meta-btn"
+                    aria-expanded={stepsExpanded}
                     onClick={() => setStepsExpanded((v) => !v)}
                   >
+                    <BranchesOutlined aria-hidden="true" />
                     {stepsExpanded
                       ? "收起步骤"
                       : `查看 ${run.steps.length} 条工具记录`}
@@ -414,14 +438,20 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
                   <button
                     type="button"
                     className="analyst-meta-btn"
+                    aria-expanded={sqlExpanded}
                     onClick={() => setSqlExpanded((v) => !v)}
                   >
+                    <CodeOutlined aria-hidden="true" />
                     {sqlExpanded
                       ? "收起 SQL"
                       : run.sqlQueries.length > 1
                         ? `查看 SQL（${run.sqlQueries.length}）`
                         : "查看 SQL"}
+                    <DownOutlined aria-hidden="true" rotate={sqlExpanded ? 180 : 0} />
                   </button>
+                )}
+                {confidenceText && (
+                  <span className="confidence">{confidenceText}</span>
                 )}
               </div>
             )}
@@ -433,7 +463,12 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
                     <span className="tabular-nums" style={{ color: "#9ca3af" }}>
                       {idx + 1}.
                     </span>
-                    <span>{st.label}</span>
+                    <div>
+                      <span>{st.label}</span>
+                      {st.detail && (
+                        <div className="step-detail">{st.detail}</div>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -465,7 +500,20 @@ export const RunTurnCard: React.FC<RunTurnCardProps> = ({
           </div>
         )}
 
-        {/* 7. 超时与异常：克制的左侧细线提示与轻量操作，不渲染刺眼红框 */}
+        {onFollowup &&
+          run.status === "answered" &&
+          run.answer?.confidence !== "low" &&
+          run.followupCandidate?.eligible && (
+            <button
+              type="button"
+              className="analyst-action-link followup-action"
+              disabled={disabledActions}
+              onClick={() => onFollowup(run)}
+            >
+              <CommentOutlined aria-hidden="true" /> 基于此追问
+            </button>
+          )}
+
         {(run.status === "budget_exceeded" || run.status === "error") && (
           <div className="analyst-error">
             <div className="analyst-error-text">
